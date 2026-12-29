@@ -1,0 +1,30 @@
+{
+  "name": "首爾 6D5N · Ever8 專屬行程",
+  "short_name": "首爾 6D5N",
+  "description": "2027/2/18–2/23 首爾 6 天 5 夜新村 Ever8 × 長榮早去晚回專屬離線行程 App",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f2f7",
+  "theme_color": "#1f3a52",
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

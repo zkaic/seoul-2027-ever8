@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="首爾 6D5N">
+  <meta id="themeColorMeta" name="theme-color" content="#1f3a52">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <title>首爾 6D5N · Ever8 × 長榮早去晚回專屬 App</title>
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --card-alt: #f7f6f2;
+      --text: #1c1c1e;
+      --muted: #636366;
+      --border: #e5e5ea;
+      --primary: #1f3a52;
+      --primary-soft: rgba(31, 58, 82, 0.1);
+      --accent: #c2593f;
+      --accent-soft: rgba(194, 89, 63, 0.12);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --naver: #03c75a;
+      --eva: #006a44;
+      --glass: rgba(242, 242, 247, 0.88);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --radius: 16px;
+    }
+    html.dark {
+      --bg: #000000;
+      --card: #1c1c1e;
+      --card-alt: #242426;
+      --text: #f5f5f7;
+      --muted: #98989f;
+      --border: #2c2c2e;
+      --primary: #6cb4ee;
+      --primary-soft: rgba(108, 180, 238, 0.16);
+      --accent: #ef8367;
+      --accent-soft: rgba(239, 131, 103, 0.18);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --naver: #03c75a;
+      --eva: #22c55e;
+      --glass: rgba(28, 28, 30, 0.9);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Apple SD Gothic Neo", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 1px 0 0;
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* Main Scroll Area */
+    .content {
+      flex: 1;
+      padding: 14px 16px calc(94px + env(safe-area-inset-bottom));
+    }
+
+    /* Pill Scroller */
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 12px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 66px;
+      transition: all 0.15s ease;
+    }
+    .pill .pill-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    html.dark .pill.active { color: #000000; }
+    .pill.active .pill-sub { color: rgba(255, 255, 255, 0.85); }
+    html.dark .pill.active .pill-sub { color: rgba(0, 0, 0, 0.72); }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    html.dark .filter-pill.active { color: #000000; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .card-accent {
+      background: var(--card-alt);
+      border-left: 4px solid var(--accent);
+    }
+    .card-eva {
+      border-left: 4px solid var(--eva);
+    }
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .section-kicker.k-primary { color: var(--primary); }
+    .section-kicker.k-eva { color: var(--eva); }
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .card-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Flight mini banner */
+    .flight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .flight-leg {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+    .flight-leg-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--eva);
+      margin-bottom: 3px;
+    }
+    .flight-times {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .flight-route {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    /* Timeline items */
+    .slot {
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+    .slot:first-of-type { border-top: none; padding-top: 4px; }
+    .slot-time {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+    .slot-head {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .slot-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Segmented control */
+    .seg-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      margin: 10px 0 8px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Place Action Chips & Directory Cards */
+    .place-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .place-item {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .place-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .place-zh {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .place-kr {
+      font-size: 12.5px;
+      color: var(--primary);
+      font-weight: 600;
+      margin: 2px 0;
+    }
+    .place-addr {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 8px;
+      word-break: break-all;
+    }
+    .area-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      min-width: 86px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-naver {
+      background: var(--naver);
+      border-color: var(--naver);
+      color: #ffffff;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    html.dark .btn-primary { color: #000000; }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-danger-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Converter & Tools */
+    .conv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .conv-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .conv-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .conv-input:focus { border-color: var(--primary); }
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn:active { transform: scale(0.96); }
+
+    .msg-preview {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin: 8px 0 10px;
+      line-height: 1.55;
+    }
+
+    .tip-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .tip-list li { margin-bottom: 5px; }
+
+    /* Budget rows */
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .budget-row:first-of-type { border-top: none; }
+    .budget-val {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Checklists */
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .check-item:first-of-type { border-top: none; }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .check-item.done .check-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+    .check-text {
+      flex: 1;
+      font-size: 14px;
+    }
+    .check-item.done .check-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .check-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      text-decoration: none;
+    }
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 18px;
+      padding: 0 6px;
+      cursor: pointer;
+    }
+
+    /* Inputs */
+    .search-box, .add-input, .add-select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box:focus, .add-input:focus { border-color: var(--primary); }
+    .add-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .add-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Bottom iOS Tab Bar (5 tabs) */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      z-index: 40;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 2px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .tab-btn.active { color: var(--primary); }
+    .tab-btn svg { width: 21px; height: 21px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(28, 28, 30, 0.94);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal & Fullscreen Taxi Card */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 70;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    .modal-title { font-size: 16px; font-weight: 800; margin: 0 0 6px; }
+    .modal-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 16px; line-height: 1.6; white-space: pre-line; }
+
+    .taxi-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0d1117;
+      color: #ffffff;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+    }
+    .taxi-overlay.open { display: flex; }
+    .taxi-kicker {
+      font-size: 13px;
+      color: #79c0ff;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .taxi-phrase {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.35;
+      margin: 0 0 18px;
+      word-break: keep-all;
+    }
+    .taxi-addr {
+      font-size: 22px;
+      font-weight: 800;
+      color: #f2a68d;
+      line-height: 1.4;
+      margin: 0 0 12px;
+    }
+    .taxi-note {
+      font-size: 14px;
+      color: #9ca3af;
+      margin: 0;
+    }
+    .taxi-close {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px;
+      border-radius: 14px;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <h1 class="brand-title">首爾 6D5N · Ever8</h1>
+        <p class="brand-sub">2027/2/18–2/23 · 長榮早去晚回專屬版</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="taxiQuickBtn" class="icon-btn" type="button" aria-label="司機大字卡" title="給計程車司機看飯店地址">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+        </button>
+        <button id="pwaTipBtn" class="icon-btn" type="button" aria-label="加入主畫面教學" title="加入手機主畫面">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        </button>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="切換深淺色" title="切換深淺色">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="mainContent" class="content"></main>
+
+    <nav class="tab-bar" aria-label="主導覽列">
+      <button class="tab-btn active" type="button" data-tab="itinerary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>行程</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+        <span>工具</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="prep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>行前</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="shopping">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>必買</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>地圖</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p id="modalDesc" class="modal-desc"></p>
+      <div class="btn-row" id="modalActions"></div>
+    </div>
+  </div>
+
+  <div id="taxiOverlay" class="taxi-overlay" role="dialog" aria-modal="true">
+    <div>
+      <div id="taxiKicker" class="taxi-kicker">🚕 給韓國計程車司機看（SHOW TO DRIVER）</div>
+      <p id="taxiPhrase" class="taxi-phrase"></p>
+      <p id="taxiAddr" class="taxi-addr"></p>
+      <p id="taxiNote" class="taxi-note"></p>
+    </div>
+    <div>
+      <div class="quick-chips" style="margin-bottom:14px;">
+        <button type="button" class="chip-btn" style="background:#1f2937;color:#fff;border-color:#374151;" data-taxi-card="ever8">回飯店 Ever8</button>
+        <button type="button" class="chip-btn" style="background:#1f2937;color:#fff;border-color:#374151;" data-taxi-card="noryangjin">鷺梁津市場</button>
+        <button type="button" class="chip-btn" style="background:#1f2937;color:#fff;border-color:#374151;" data-taxi-card="icn1">仁川機場 T1</button>
+      </div>
+      <button id="taxiCloseBtn" type="button" class="taxi-close">關閉大字卡</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "seoul_ever8_pwa_v2";
+
+      const TAXI_CARDS = {
+        ever8: {
+          kicker: "🚕 回飯店 · 新村 Ever8 服務公寓",
+          phrase: "신촌 에버8 서비스드 레지던스로 가주세요. 감사합니다!",
+          addr: "서울특별시 서대문구 신촌역로 7\n(이대역 1번 출구 인근)",
+          note: "中文：請載我們到新村 Ever8 服務公寓（梨大站 1 號出口附近），謝謝！"
+        },
+        noryangjin: {
+          kicker: "🚕 吃帝王蟹 · 鷺梁津水產市場",
+          phrase: "노량진수산시장으로 가주세요. 감사합니다!",
+          addr: "서울특별시 동작구 노들로 674",
+          note: "中文：請載我們到鷺梁津水產市場，謝謝！"
+        },
+        icn1: {
+          kicker: "🚕 長榮航空回程 · 仁川機場第一航廈",
+          phrase: "인천국제공항 제1여객터미널 출국장으로 가주세요. 감사합니다!",
+          addr: "인천광역시 중구 공항로 272 (T1 출국장)",
+          note: "中文：請載我們到仁川國際機場第一航廈出境大廳，謝謝！"
+        }
+      };
+
+      const EVER8_AC_MESSAGE = `안녕하세요! 2027년 2월 18일~23일(5박) 디럭스 트윈룸 예약자입니다.
+방이 너무 더울까 봐 미리 확인 부탁드립니다:
+1. 2월 중순에 객실 에어컨(냉방/찬바람) 사용이 가능한가요?
+2. 바닥 난방(온돌)을 완전히 끌 수 있나요?
+감사합니다!
+
+Hello! We booked a Deluxe Twin Room for Feb 18–23, 2027 (5 nights). Could you please confirm:
+1. Can the in-room air conditioner blow cold air (cooling mode) in mid-February?
+2. Can the underfloor heating be completely turned off?
+Thank you!`;
+
+      const PLACES = [
+        { id: "ever8", area: "新村弘大", day: 1, zh: "Ever8 服務公寓（飯店）", kr: "에버8 서비스드 레지던스", addr: "서울특별시 서대문구 신촌역로 7" },
+        { id: "gongneung", area: "新村弘大", day: 1, zh: "孔陵一隻雞（新村梨大店）", kr: "공릉닭한마리 신촌점", addr: "서울특별시 서대문구 연세로2다길 54" },
+        { id: "akplaza", area: "新村弘大", day: 1, zh: "AK Plaza 弘大", kr: "AK플라자 홍대", addr: "서울특별시 마포구 양화로 188" },
+        { id: "musinsa_hd", area: "新村弘大", day: 1, zh: "Musinsa Standard 弘大", kr: "무신사 스탠다드 홍대", addr: "서울특별시 마포구 양화로 144" },
+        { id: "shinmikyung", area: "新村弘大", day: 1, zh: "申美京弘大辣炒雞", kr: "신미경홍대닭갈비", addr: "서울특별시 마포구 와우산로21길 31-10" },
+        { id: "persimmon", area: "新村弘大", day: 1, zh: "柿樹之家司機食堂（24H 烤肉）", kr: "감나무집기사식당", addr: "서울특별시 마포구 연남로 23" },
+        { id: "hongdae_e4", area: "新村弘大", day: 2, zh: "弘大入口站 4 號出口（滑雪集合點）", kr: "홍대입구역 4번출구", addr: "서울특별시 마포구 양화로 160" },
+        { id: "idaejo", area: "新村弘大", day: 2, zh: "李太祖二代豬骨湯", kr: "이대조뼈다귀", addr: "서울특별시 마포구 동교로 196" },
+
+        { id: "jayeondo", area: "聖水乙支路", day: 3, zh: "自然島鹽可頌 聖水店", kr: "자연도소금빵in 성수", addr: "서울특별시 성동구 연무장길 56-1" },
+        { id: "beton", area: "聖水乙支路", day: 3, zh: "BETON 聖水旗艦店", kr: "베통 성수", addr: "서울특별시 성동구 연무장7가길 8" },
+        { id: "oyn", area: "聖水乙支路", day: 3, zh: "Olive Young N 聖水（5 層旗艦店）", kr: "올리브영N 성수", addr: "서울특별시 성동구 연무장7길 13" },
+        { id: "neungdong", area: "聖水乙支路", day: 3, zh: "陵洞水芹菜 聖水直營店", kr: "능동미나리 성수지점", addr: "서울특별시 성동구 연무장길 42" },
+        { id: "somunnan", area: "聖水乙支路", day: 3, zh: "傳說中的聖水馬鈴薯排骨湯（24H）", kr: "소문난성수감자탕", addr: "서울특별시 성동구 연무장길 45" },
+        { id: "hetras", area: "聖水乙支路", day: 3, zh: "Hetras 聖水香氛店", kr: "헤트라스 성수", addr: "서울특별시 성동구 연무장길 68" },
+        { id: "29cm", area: "聖水乙支路", day: 3, zh: "29CM Home 聖水", kr: "이구홈 성수", addr: "서울특별시 성동구 연무장길 57" },
+        { id: "pov", area: "聖水乙支路", day: 3, zh: "POINT OF VIEW 文具選物", kr: "포인트오브뷰", addr: "서울특별시 성동구 연무장길 18" },
+        { id: "owm", area: "聖水乙支路", day: 3, zh: "OWM 聖水藥局概念店（1–3F）", kr: "옵티마웰니스뮤지엄 성수약국", addr: "서울특별시 성동구 성수일로4길 48" },
+        { id: "tamburins", area: "聖水乙支路", day: 3, zh: "Tamburins 聖水旗艦店", kr: "탬버린즈 성수", addr: "서울특별시 성동구 연무장5길 8" },
+        { id: "blueelephant", area: "聖水乙支路", day: 3, zh: "Blue Elephant 聖水旗艦店", kr: "블루엘리펀트 성수", addr: "서울특별시 성동구 연무장길 13" },
+        { id: "matinkim", area: "聖水乙支路", day: 3, zh: "Matin Kim 聖水旗艦店（2026 新址）", kr: "마뗑킴 성수 플래그십스토어", addr: "서울특별시 성동구 연무장3길 9" },
+        { id: "standoil", area: "聖水乙支路", day: 3, zh: "Stand Oil 聖水", kr: "스탠드오일 성수", addr: "서울특별시 성동구 연무장11길 19" },
+        { id: "empty", area: "聖水乙支路", day: 3, zh: "Musinsa Empty 聖水", kr: "무신사 엠프티 성수", addr: "서울특별시 성동구 성수이로 97" },
+        { id: "dior", area: "聖水乙支路", day: 3, zh: "Dior 聖水概念店", kr: "디올 성수", addr: "서울특별시 성동구 연무장5길 7" },
+        { id: "nogari", area: "聖水乙支路", day: 3, zh: "乙支路烤明太魚乾巷（Hipjiro）", kr: "을지로 노가리골목", addr: "서울특별시 중구 을지로13길 15" },
+
+        { id: "mardi", area: "漢南明洞", day: 4, zh: "Mardi Mercredi 漢南 1 號店", kr: "마르디 메크르디 한남", addr: "서울특별시 용산구 이태원로54길 58" },
+        { id: "emis", area: "漢南明洞", day: 4, zh: "EMIS 漢南旗艦店", kr: "이미스 플래그십스토어 한남", addr: "서울특별시 용산구 대사관로 36" },
+        { id: "marithe", area: "漢南明洞", day: 4, zh: "Marithe 漢南店", kr: "마리떼 프랑소와 저버 한남", addr: "서울특별시 용산구 이태원로 229" },
+        { id: "rockfish", area: "漢南明洞", day: 4, zh: "Rockfish Weatherwear 漢南店", kr: "락피쉬웨더웨어 한남", addr: "서울특별시 용산구 이태원로54길 58-26" },
+        { id: "nonfiction", area: "漢南明洞", day: 4, zh: "Nonfiction 漢南香氛", kr: "논픽션 한남", addr: "서울특별시 용산구 이태원로 242" },
+        { id: "depound", area: "漢南明洞", day: 4, zh: "Depound 漢南 Showroom", kr: "드파운드 한남쇼룸", addr: "서울특별시 용산구 대사관로5길 14" },
+        { id: "grove", area: "漢南明洞", day: 4, zh: "Grove 漢南", kr: "그로브 한남", addr: "서울특별시 용산구 한남동 727-21" },
+        { id: "solsot", area: "漢南明洞", day: 4, zh: "Solsot 釜飯 漢南店", kr: "솔솥 한남점", addr: "서울특별시 용산구 이태원로54가길 26" },
+        { id: "gamjatang24", area: "漢南明洞", day: 4, zh: "24 小時馬鈴薯排骨湯（漢南洞）", kr: "24시뼈다귀감자탕", addr: "서울특별시 용산구 대사관로 73" },
+        { id: "daiso_md", area: "漢南明洞", day: 4, zh: "明洞 12 層樓大創旗艦店", kr: "다이소 명동역점", addr: "서울특별시 중구 퇴계로 134-1" },
+        { id: "sindonggung", area: "漢南明洞", day: 4, zh: "新東宮辣烤豬脊骨 明洞直營店", kr: "신동궁감자탕 명동직영점", addr: "서울특별시 중구 명동9길 43" },
+
+        { id: "hyundai", area: "汝矣島首爾延南", day: 5, zh: "汝矣島現代百貨（The Hyundai）", kr: "더현대 서울", addr: "서울특별시 영등포구 여의대로 108" },
+        { id: "noryangjin", area: "汝矣島首爾延南", day: 5, zh: "鷺梁津水產市場（吃帝王蟹）", kr: "노량진수산시장", addr: "서울특별시 동작구 노들로 674" },
+        { id: "lottemart", area: "汝矣島首爾延南", day: 5, zh: "首爾站樂天超市 Zettaplex", kr: "롯데마트 제타플렉스 서울역점", addr: "서울특별시 중구 한강대로 405" },
+        { id: "fuhaha", area: "汝矣島首爾延南", day: 6, zh: "FUHAHA 爆漿奶油麵包", kr: "푸하하크림빵", addr: "서울특별시 마포구 양화로19길 22-25" },
+        { id: "salmon", area: "汝矣島首爾延南", day: 6, zh: "연어롭다（鮭魚芝士球／醬蝦飯）", kr: "연어롭다", addr: "서울특별시 마포구 동교로38길 42" }
+      ];
+
+      const PLACE_MAP = Object.fromEntries(PLACES.map(p => [p.id, p]));
+
+      const BASE_DAYS = [
+        {
+          key: "d1",
+          dayNum: 1,
+          date: "2/18",
+          weekday: "四",
+          title: "長榮早班抵達 → 梨大午餐 → 弘大主街",
+          transit: "07:05 TPE T2 → 10:30 ICN T1 → 6002 巴士「梨大站」下車平路走 4 分到 Ever8",
+          tip: "早班機 10:30 就落地，約 12:30 可到 Ever8 先寄行李（15:00 後進房），直接多出完整下午！Ever8 不提供免費牙刷牙膏，請自備。",
+          slots: [
+            { time: "10:30–12:30", head: "仁川 T1 入境 → 6002 機場巴士直達 Ever8", desc: "領完 23kg 行李後出境找 6002 巴士往新村／梨大方向，在「梨大站（이대역）」公車專用道下車，走 4 分鐘寄放行李並於樓下 CU 買交通卡。" },
+            { time: "13:00–14:30", head: "午餐：孔陵一隻雞（新村梨大店）", desc: "離 Ever8 步行僅 8 分鐘！剛下飛機喝熱騰騰雞湯＋收尾海苔雞蛋粥最暖胃。" },
+            { time: "15:00–19:00", head: "Ever8 入住放戰利品 → 弘大主街＆藥局前置採買", desc: "搭 2 號線 2 站到弘大逛 AK Plaza、Musinsa Standard、換匯；順路進藥局先買 Antiphlamine S 滾輪痠痛乳液（明天滑雪完立刻用！）與解酒果凍條。" },
+            { time: "19:30 晚餐", head: "申美京弘大辣炒雞 或 柿樹之家司機食堂", desc: "弘大吃起司辣炒雞／韓式烤腸，或散步去延南洞吃 24H 柿樹之家醬烤牛肉套餐。" }
+          ],
+          placeIds: ["ever8", "gongneung", "akplaza", "musinsa_hd", "shinmikyung", "persimmon"]
+        },
+        {
+          key: "d2",
+          dayNum: 2,
+          date: "2/19",
+          weekday: "五",
+          title: "❄️ 江原道滑雪一日遊（平日雪道最順）",
+          transit: "梨大站搭 2 號線 2 站至「弘大入口站 4 號出口」集合（出門約 12–15 分鐘）",
+          tip: "週五避開週末人潮！出門前確認滑雪團是否含護目鏡與防水手套。回飯店洗完澡馬上擦滾輪痠痛乳液，房內洗衣機可直接洗發熱衣與厚襪。",
+          slots: [
+            { time: "07:30–17:30", head: "伊利希安江村（Elysian）或 洪川大明（Vivaldi Park）", desc: "參加含裝備與中文基礎教學的一日團，週五滑起來最爽、搭纜車與租雪具排隊時間最短。" },
+            { time: "18:00 晚餐", head: "李太祖二代豬骨湯 或 弘大韓式烤肉", desc: "17:30–18:00 回到弘大，大口吃濃郁燉排骨湯或炭火五花肉補滿體力。" },
+            { time: "夜晚彈性", head: "延南洞調酒吧／弘大餐酒館（酒吧待定）", desc: "如果腳力還行，可直接走進延南洞隱藏調酒吧小酌一杯；累了就搭 2 站回 Ever8 泡腳休息。" }
+          ],
+          placeIds: ["hongdae_e4", "idaejo"]
+        },
+        {
+          key: "d3",
+          dayNum: 3,
+          date: "2/20",
+          weekday: "六",
+          title: "🛍️ 聖水洞潮流全制霸 → 乙支路夜生活",
+          transit: "梨大站搭 2 號線「免轉車直達」聖水站（約 34 分）；回程順停乙支路三街",
+          tip: "週六聖水人潮最多，務必 09:00 早鳥出發：先買鹽可頌 → 10:00 第一波進 Olive Young N → 11:00 前吃陵洞水芹菜免排隊。",
+          slots: [
+            { time: "09:00–11:30", head: "早鳥三連擊：鹽可頌 → Olive Young N → 早午餐", desc: "09:00 買自然島鹽可頌或 BETON → 10:00 開門立刻逛 5 層樓 Olive Young N → 11:00 前吃陵洞水芹菜（水芹牛骨湯／生拌牛肉飯）或 24H 聖水馬鈴薯排骨湯。" },
+            { time: "12:30–18:00", head: "聖水站 → 延武場路 → 首爾林順路逛完", desc: "必逛香氛選物 Hetras、29CM Home、POINT OF VIEW、OWM 聖水藥局概念店（1–3F），以及 Tamburins、Blue Elephant、Matin Kim（連武場3街新址）、Stand Oil、Musinsa Empty、Dior 聖水。" },
+            { time: "18:30 晚餐／夜", head: "乙支路三街烤肉 → 烤明太魚乾巷／Hipjiro 酒吧", desc: "2 號線回程停乙支路三街吃烤肉，想小酌可逛烤明太魚乾巷（生啤約 ₩3,000）或無招牌復古酒吧（留意部分酒吧基本小菜收座位費 ₩3,000–6,000）。" }
+          ],
+          placeIds: ["jayeondo", "beton", "oyn", "neungdong", "somunnan", "owm", "hetras", "29cm", "pov", "tamburins", "blueelephant", "matinkim", "standoil", "empty", "dior", "nogari"]
+        },
+        {
+          key: "d4",
+          dayNum: 4,
+          date: "2/21",
+          weekday: "日",
+          title: "✨ 漢南洞設計師品牌 ＋ 傍晚二選一",
+          transit: "梨大站 2 號線（合井或新堂轉 6 號線）至漢江鎮站（約 30 分）",
+          tip: "漢南洞坡度較多，穿最舒適的鞋！⚠️ 提醒：今晚 19:45 開放 2/23 長榮回程網路報到（起飛前 48 小時），記得順手先選位！",
+          hasEveningChoice: true,
+          slots: [
+            { time: "11:00–16:00", head: "漢南洞質感品牌聚落", desc: "逛 Mardi Mercredi、EMIS、Marithe、Rockfish Weatherwear、Nonfiction、Depound、Grove，街道氛圍比週六聖水洞舒服好拍。" },
+            { time: "午餐", head: "Solsot 釜飯 或 24 小時馬鈴薯排骨湯", desc: "選 Solsot 釜飯漢南店（牛排／鯛魚釜飯），或 Dcard 高評價老店 24 小時馬鈴薯排骨湯（招牌乾式排骨偏辣、骨肉分離）。" }
+          ],
+          placeIds: ["mardi", "emis", "marithe", "rockfish", "nonfiction", "depound", "grove", "solsot", "gamjatang24", "daiso_md", "sindonggung"]
+        },
+        {
+          key: "d5",
+          dayNum: 5,
+          date: "2/22",
+          weekday: "一",
+          title: "🦀 現代百貨 → 鷺梁津帝王蟹 → 樂天超市",
+          transit: "現代百貨 → 9 號線 1–2 站（5 分）至鷺梁津 → 1 號線（10 分）至首爾站 → 計程車回 Ever8",
+          tip: "出發前 1 個月透過官網或 더현대Hi App 確認現代百貨 2 月單日公休（多在週一），若撞期直接按上方「對調 D4↔D5」。",
+          isHyundaiDay: true,
+          slots: [
+            { time: "10:30–14:30", head: "汝矣島現代百貨（The Hyundai Seoul）", desc: "週一免擠恐怖人潮！直攻 B2 潮牌＆快閃層＋5F 室內空中森林 Sounds Forest＋B1 Tasty Seoul 覓食（戰利品可暫寄 1F Tourist Desk）。" },
+            { time: "15:30–18:00", head: "鷺梁津水產市場現蒸活帝王蟹", desc: "2 月寒冬帝王蟹肉最飽滿！1F 貨比三家秤重殺價 → 2F 代客料理清蒸＋蟹膏炒飯＋魚骨辣湯（詳細防坑口訣在「工具」頁）。" },
+            { time: "19:00–21:30", head: "首爾站樂天超市（Zettaplex）壓軸掃貨", desc: "滿 ₩30,000 出示護照「現場退稅」！買完大盒冬季草莓、零食與泡麵後，點右上角 🚕 秀大字卡搭計程車直回 Ever8（約 12 分、約 NT$150–200）。" }
+          ],
+          placeIds: ["hyundai", "noryangjin", "lottemart"]
+        },
+        {
+          key: "d6",
+          dayNum: 6,
+          date: "2/23",
+          weekday: "二",
+          title: "🎁 延南洞文創收尾 → 最後補貨 → 19:45 長榮返台",
+          transit: "退房寄行李 Ever8 → 延南洞／新村 → 15:45 搭 6002 巴士 → 19:45 ICN T1 起飛 → 21:40 TPE T2",
+          tip: "晚回班機超充裕！建議最晚 15:45–16:00 搭上 6002 巴士避開傍晚尖峰車潮，約 17:15 到仁川 T1 退稅、掛行李（每咖 23kg）與逛免稅店剛剛好！",
+          slots: [
+            { time: "10:30–11:00", head: "退房寄放行李（先用 Ever8 櫃台磅秤抓重量）", desc: "退房並免費寄放行李；兩咖 27–29 吋行李箱先保留約 2–3kg 餘裕給今天最後採買。" },
+            { time: "11:00–14:30", head: "延南洞文創選物 ＋ FUHAHA ＋ 연어롭다", desc: "從弘大 3 號出口漫步延南洞文創小店、外帶 FUHAHA 爆漿奶油麵包；12:00 吃高分餐廳 연어롭다（鮭魚芝士球／醬蝦蓋飯）。" },
+            { time: "14:30–15:15", head: "新村／弘大韓國藥局＆Olive Young 最後補齊", desc: "對照「必買」分頁把漏買的 PDRN 修護霜、護唇精華、大創小物一次掃完。" },
+            { time: "15:45 出發機場", head: "回 Ever8 打包秤重 → 6002 巴士直奔仁川 T1", desc: "確認每咖託運行李 ≤ 23kg（行動電源與退稅品分好），飯店外大馬路公車專用道搭 6002 直達仁川 T1，搭乘 19:45 長榮返台！" }
+          ],
+          placeIds: ["fuhaha", "salmon", "ever8"]
+        }
+      ];
+
+      const DEFAULT_PREP = [
+        { id: "p1", cat: "證件與預訂", text: "護照效期 6 個月以上 ＋ 長榮電子機票（695 開頭）／Ever8 憑證", done: false },
+        { id: "p2", cat: "證件與預訂", text: "【必做】訂房後私訊 Ever8 確認「2 月房內冷氣可吹冷風＆地暖可關」（工具頁有韓文範本）", done: false },
+        { id: "p3", cat: "證件與預訂", text: "【出發前 3 天】2/15 起線上免費填寫「韓國電子入境卡 e-Arrival Card」（e-arrivalcard.go.kr）", done: false },
+        { id: "p4", cat: "證件與預訂", text: "確認台灣護照 K-ETA 免簽（適用至 2027/12/31，無須申請）", done: false },
+        { id: "p5", cat: "證件與預訂", text: "預訂 2/19（五）江原道滑雪一日團（Elysian 或 Vivaldi，弘大 4 號出口集合）", done: false },
+        { id: "p6", cat: "證件與預訂", text: "出發前 1 個月確認現代百貨 2 月公休日（더현대Hi App）；2/16 07:05 長榮網路報到", done: false },
+        { id: "p7", cat: "證件與預訂", text: "投保旅平險＋不便險（確認涵蓋冬季滑雪醫療保障）", done: false },
+        { id: "p8", cat: "App 與支付", text: "購買韓國 eSIM 或實體網卡（6 天吃到飽）", done: false },
+        { id: "p9", cat: "App 與支付", text: "安裝 Naver Map、Kakao T／Uber、Papago、더현대Hi、長榮航空 App", done: false },
+        { id: "p10", cat: "App 與支付", text: "準備台幣／美金現金（弘大換匯）＋海外高回饋信用卡（刷卡＋退稅用）", done: false },
+        { id: "p11", cat: "穿搭與備品", text: "防風羽絨外套、發熱衣、洋蔥式內搭、毛帽／圍巾／防風手套、暖暖包", done: false },
+        { id: "p12", cat: "穿搭與備品", text: "好走防滑鞋＋滑雪用厚長襪＋貼身換洗衣物（房內有洗衣機可少帶一半！）", done: false },
+        { id: "p13", cat: "穿搭與備品", text: "自備牙刷、牙膏（Ever8 響應環保不提供免費一次性牙刷牙膏）", done: false },
+        { id: "p14", cat: "穿搭與備品", text: "韓國雙圓孔 220V 轉接頭、行動電源（務必手提上機）、護唇膏與保濕乳液", done: false },
+        { id: "p15", cat: "穿搭與備品", text: "兩咖 27–29 吋行李箱（長榮每人託運 23kg）＋摺疊大購物袋", done: false }
+      ];
+
+      const DEFAULT_SHOPPING = [
+        { id: "s1", cat: "韓國藥局", text: "Dr.Reju-All PDRN 煥顏修護霜 & PDRN 護唇精華", note: "Threads 爆紅！麗珠蘭同款 PDRN，護唇厚敷超有感", done: false },
+        { id: "s2", cat: "韓國藥局", text: "廣東製藥 Reju de Vie PDRN 再生修復霜", note: "1300ppm PDRN＋外泌體，聖水 OWM 藥局可找", done: false },
+        { id: "s3", cat: "韓國藥局", text: "東亞製藥 Noscarna 祛疤膏 / Acnon 痘痘霜", note: "淡化痘印（Noscarna）與紅腫痘（Acnon）經典囤貨", done: false },
+        { id: "s4", cat: "韓國藥局", text: "D-Panthenol 熊貓再生霜", note: "冬季乾冷泛紅脫皮救星，CP 值高", done: false },
+        { id: "s5", cat: "韓國藥局", text: "Antiphlamine S 滾輪痠痛舒緩乳液", note: "建議 Day 1 先買！滑雪＋日走兩萬步救星", done: false },
+        { id: "s6", cat: "韓國藥局", text: "inno.N 解酒果凍條（Zero 低卡版）", note: "建議 Day 1 先買，跑酒吧必備", done: false },
+        { id: "s7", cat: "韓國藥局", text: "RE4DAY 喝的 PDRN 美容液", note: "葡萄風味隨身包，口服美容熱門款", done: false },
+        { id: "s8", cat: "Olive Young", text: "VT Reedle Shot 100 / 300 微針精華", note: "2025–2026 霸榜王，新手從 100 開始", done: false },
+        { id: "s9", cat: "Olive Young", text: "SUNGBOON EDITOR 綠番茄毛孔精華", note: "韓國組合包比台灣便宜超多", done: false },
+        { id: "s10", cat: "Olive Young", text: "Mediheal 積雪草淡痕調理棉片", note: "濕敷 CP 值超高，聖水 Olive Young N 品項最齊", done: false },
+        { id: "s11", cat: "Olive Young", text: "BANILA CO Prime 控油蜜粉 / Torriden 面膜", note: "油肌一生推蜜粉＋玻尿酸保濕面膜", done: false },
+        { id: "s12", cat: "Olive Young", text: "Delight Project 貝果餅乾（大蒜奶油／蜂蜜奶油）", note: "結帳順手抓，回飯店追劇必配", done: false },
+        { id: "s13", cat: "大創 Daiso", text: "大創平價版 VT 微針精華小包（₩3,000）", note: "先買小包試膚況最划算，常缺貨看到直接拿", done: false },
+        { id: "s14", cat: "大創 Daiso", text: "3 入小型手指氣墊粉撲 ＋ 不鏽鋼粉底刮刀", note: "韓妞化妝師愛用的百元底妝神器", done: false },
+        { id: "s15", cat: "大創 Daiso", text: "三麗鷗／迪士尼聯名生活小物", note: "明洞 12 層樓大創貨最全，全店 ₩1,000–5,000", done: false },
+        { id: "s16", cat: "樂天超市", text: "冬季現採大盒韓國草莓", note: "2 月盛產季一盒約 NT$130–180，帶回 Ever8 當宵夜！", done: false },
+        { id: "s17", cat: "樂天超市", text: "焦糖烤布蕾巧克力 ＆ ZERO 無糖軟糖／薄荷糖", note: "烤布蕾冰過更好吃；ZERO 分送同事零負擔", done: false },
+        { id: "s18", cat: "樂天超市", text: "YOUUS 泡菜泡麵 / 辛拉麵 / 金拉麵", note: "YOUUS 內含真實炒酸泡菜包，Dcard 爆推", done: false },
+        { id: "s19", cat: "樂天超市", text: "HBAF 杏仁果＆好麗友烏龜餅乾＆Binch 巧克力餅", note: "滿 ₩30,000 結帳出示護照「現場退稅」", done: false }
+      ];
+
+      function loadState() {
+        const fallback = {
+          tab: "itinerary",
+          selectedDayIdx: 0,
+          swapD4D5: false,
+          day4Plan: "A",
+          shopFilter: "全部",
+          mapArea: "全部",
+          mapQuery: "",
+          rate: 40.4,
+          krwVal: "30000",
+          dark: false,
+          prep: DEFAULT_PREP,
+          shopping: DEFAULT_SHOPPING
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return {
+            ...fallback,
+            ...parsed,
+            prep: Array.isArray(parsed.prep) ? parsed.prep : DEFAULT_PREP,
+            shopping: Array.isArray(parsed.shopping) ? parsed.shopping : DEFAULT_SHOPPING
+          };
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      let state = loadState();
+      let isComposing = false;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function applyTheme() {
+        const isDark = Boolean(state.dark);
+        document.documentElement.classList.toggle("dark", isDark);
+        const meta = document.getElementById("themeColorMeta");
+        if (meta) meta.setAttribute("content", isDark ? "#000000" : "#1f3a52");
+        const icon = document.getElementById("themeIcon");
+        if (icon) {
+          icon.innerHTML = isDark
+            ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+            : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast("已複製：" + label);
+          }).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("已複製：" + label);
+        } catch (e) {
+          showToast("請手動長按複製");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function openModal(title, desc, buttons) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalDesc").textContent = desc;
+        const actions = document.getElementById("modalActions");
+        actions.innerHTML = "";
+        buttons.forEach(cfg => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn " + (cfg.cls || "");
+          b.textContent = cfg.label;
+          b.addEventListener("click", () => {
+            closeModal();
+            if (cfg.onClick) cfg.onClick();
+          });
+          actions.appendChild(b);
+        });
+        document.getElementById("modalBackdrop").classList.add("open");
+      }
+
+      function closeModal() {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      }
+
+      function showTaxiCard(key) {
+        const c = TAXI_CARDS[key] || TAXI_CARDS.ever8;
+        document.getElementById("taxiKicker").textContent = c.kicker;
+        document.getElementById("taxiPhrase").textContent = c.phrase;
+        document.getElementById("taxiAddr").textContent = c.addr;
+        document.getElementById("taxiNote").textContent = c.note;
+        document.getElementById("taxiOverlay").classList.add("open");
+      }
+
+      function getOrderedDays() {
+        const days = BASE_DAYS.map(d => ({ ...d }));
+        if (state.swapD4D5) {
+          const d4 = { ...days[3] };
+          const d5 = { ...days[4] };
+          days[3] = { ...d5, dayNum: 4, date: "2/21", weekday: "日" };
+          days[4] = { ...d4, dayNum: 5, date: "2/22", weekday: "一" };
+        }
+        return days;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderPlaceCard(p, showArea) {
+        const naverUrl = "https://map.naver.com/p/search/" + encodeURIComponent(p.kr);
+        return `
+          <div class="place-item">
+            <div class="place-top">
+              <div>
+                <p class="place-zh">${escapeHtml(p.zh)}</p>
+                <p class="place-kr">${escapeHtml(p.kr)}</p>
+              </div>
+              ${showArea ? `<span class="area-tag">${escapeHtml(p.area)}</span>` : ""}
+            </div>
+            <p class="place-addr">${escapeHtml(p.addr)}</p>
+            <div class="btn-row">
+              <button type="button" class="btn" data-copy-addr="${escapeHtml(p.kr)}" data-copy-label="${escapeHtml(p.zh)} 韓文店名">複製店名</button>
+              <button type="button" class="btn" data-copy-addr="${escapeHtml(p.addr)}" data-copy-label="${escapeHtml(p.zh)} 韓文地址">複製地址</button>
+              <a class="btn btn-naver" href="${naverUrl}" target="_blank" rel="noopener noreferrer">Naver Map</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderItinerary() {
+        const days = getOrderedDays();
+        const cur = days[state.selectedDayIdx] || days[0];
+
+        const pillsHtml = days.map((d, idx) => `
+          <button type="button" class="pill ${idx === state.selectedDayIdx ? "active" : ""}" data-day-idx="${idx}">
+            <span>Day ${d.dayNum}</span>
+            <span class="pill-sub">${d.date} (${d.weekday})</span>
+          </button>
+        `).join("");
+
+        let flightBannerHtml = "";
+        if (cur.dayNum === 1 || cur.dayNum === 6) {
+          flightBannerHtml = `
+            <div class="card card-eva">
+              <div class="section-kicker k-eva">✈️ 長榮航空直飛 · 含餐＋每人 1×23kg 託運</div>
+              <div class="flight-grid">
+                <div class="flight-leg">
+                  <div class="flight-leg-tag">去程 2/18（四）</div>
+                  <p class="flight-times">07:05 → 10:30</p>
+                  <p class="flight-route">TPE T2 → ICN T1（2h25m）</p>
+                </div>
+                <div class="flight-leg">
+                  <div class="flight-leg-tag">回程 2/23（二）</div>
+                  <p class="flight-times">19:45 → 21:40</p>
+                  <p class="flight-route">ICN T1 → TPE T2（2h55m）</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        let extraControlHtml = "";
+        if (cur.isHyundaiDay || cur.hasEveningChoice) {
+          extraControlHtml = `
+            <div class="card card-accent" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <div class="section-kicker">現代百貨週一公休備案</div>
+                <p class="card-meta">${state.swapD4D5 ? "目前已對調：現代百貨改至 Day 4（週日），漢南洞改至 Day 5（週一）。" : "若出發前查到現代百貨 2/22 公休，可一鍵對調 Day 4 與 Day 5。"}</p>
+              </div>
+              <button type="button" class="btn btn-primary" style="flex:0 0 auto;min-width:auto;padding:8px 12px;" data-toggle-swap="1">${state.swapD4D5 ? "還原順序" : "對調 D4↔D5"}</button>
+            </div>
+          `;
+        }
+
+        let eveningChoiceHtml = "";
+        if (cur.hasEveningChoice) {
+          const isA = state.day4Plan === "A";
+          eveningChoiceHtml = `
+            <div class="slot">
+              <span class="slot-time">傍晚→晚上（二選一）</span>
+              <div class="seg-wrap">
+                <button type="button" class="seg-btn ${isA ? "active" : ""}" data-d4-plan="A">方案 A：明洞補貨</button>
+                <button type="button" class="seg-btn ${!isA ? "active" : ""}" data-d4-plan="B">方案 B：梨泰院小酌</button>
+              </div>
+              ${isA
+                ? `<p class="slot-head">明洞 12 層樓大創＋新東宮辣烤豬脊骨</p><p class="slot-desc">專心掃 12 層樓大創（VT ₩3,000 微針小包、手指粉撲、聯名小物），順便吃明洞小吃或新東宮辣烤豬脊骨。</p>`
+                : `<p class="slot-head">梨泰院／解放村夜景小酌</p><p class="slot-desc">免拉車轉點，逛完漢南洞就近去梨泰院或解放村看夜景喝一杯，腳力最輕鬆。</p>`
+              }
+            </div>
+          `;
+        }
+
+        const slotsHtml = cur.slots.map(s => `
+          <div class="slot">
+            <span class="slot-time">${escapeHtml(s.time)}</span>
+            <p class="slot-head">${escapeHtml(s.head)}</p>
+            <p class="slot-desc">${escapeHtml(s.desc)}</p>
+          </div>
+        `).join("");
+
+        const dayPlaces = cur.placeIds
+          .map(id => PLACE_MAP[id])
+          .filter(Boolean)
+          .filter(p => {
+            if (cur.hasEveningChoice && state.day4Plan === "B" && (p.id === "daiso_md" || p.id === "sindonggung")) {
+              return false;
+            }
+            return true;
+          });
+
+        return `
+          <div class="pill-row">${pillsHtml}</div>
+          ${flightBannerHtml}
+          ${extraControlHtml}
+          <div class="card">
+            <div class="section-kicker">Day ${cur.dayNum} · ${cur.date}（${cur.weekday}）</div>
+            <h2 class="card-title">${escapeHtml(cur.title)}</h2>
+            <p class="card-meta" style="margin-bottom:8px;">動線：${escapeHtml(cur.transit)}</p>
+            <div style="background:var(--primary-soft);color:var(--primary);padding:9px 11px;border-radius:10px;font-size:12.5px;font-weight:600;margin-bottom:8px;">
+              小提醒：${escapeHtml(cur.tip)}
+            </div>
+            ${slotsHtml}
+            ${eveningChoiceHtml}
+          </div>
+          <div class="card">
+            <div class="section-kicker k-primary">當日 Naver Map 速查（共 ${dayPlaces.length} 處）</div>
+            <div class="place-list">
+              ${dayPlaces.map(p => renderPlaceCard(p, false)).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTools() {
+        const krwNum = parseFloat(state.krwVal) || 0;
+        const rate = parseFloat(state.rate) || 40.4;
+        const twdVal = krwNum ? Math.round(krwNum / rate) : "";
+
+        return `
+          <div class="card">
+            <div class="section-kicker k-primary">💱 離線韓元 ⇄ 台幣即時換算</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+              <span class="card-meta">設定匯率（1 TWD = 韓元）：</span>
+              <input id="rateInput" class="add-input" style="width:92px;padding:6px 10px;font-weight:700;text-align:right;" type="number" step="0.1" value="${escapeHtml(rate)}">
+            </div>
+            <div class="conv-grid">
+              <div class="conv-box">
+                <label for="krwInput">韓元 KRW（₩）</label>
+                <input id="krwInput" class="conv-input" type="number" inputmode="numeric" value="${escapeHtml(state.krwVal)}" placeholder="輸入韓元">
+              </div>
+              <div class="conv-box">
+                <label for="twdInput">台幣 TWD（NT$）</label>
+                <input id="twdInput" class="conv-input" type="number" inputmode="numeric" value="${escapeHtml(twdVal)}" placeholder="輸入台幣">
+              </div>
+            </div>
+            <div class="quick-chips">
+              <button type="button" class="chip-btn" data-quick-krw="10000">₩10,000</button>
+              <button type="button" class="chip-btn" data-quick-krw="15000">₩15,000 退稅門檻</button>
+              <button type="button" class="chip-btn" data-quick-krw="30000">₩30,000 超市現場退</button>
+              <button type="button" class="chip-btn" data-quick-krw="50000">₩50,000</button>
+              <button type="button" class="chip-btn" data-quick-krw="100000">₩100,000</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-kicker">🚕 給計程車司機看（全螢幕特大字卡）</div>
+            <p class="card-meta" style="margin-bottom:10px;">樂天超市買完大包小包、或半夜從弘大／梨泰院回飯店，點開直接拿給司機看！</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-taxi-card="ever8">回飯店 Ever8</button>
+              <button type="button" class="btn" data-taxi-card="noryangjin">鷺梁津市場</button>
+              <button type="button" class="btn" data-taxi-card="icn1">仁川機場 T1</button>
+            </div>
+          </div>
+
+          <div class="card card-eva">
+            <div class="section-kicker k-eva">✈️ 長榮航班與網路報到時間卡</div>
+            <div class="flight-grid">
+              <div class="flight-leg">
+                <div class="flight-leg-tag">去程 2/18（四）</div>
+                <p class="flight-times">07:05 → 10:30</p>
+                <p class="flight-route">TPE T2 → ICN T1 · 23kg</p>
+                <p class="flight-route" style="color:var(--primary);font-weight:700;margin-top:4px;">報到開放：2/16 07:05</p>
+              </div>
+              <div class="flight-leg">
+                <div class="flight-leg-tag">回程 2/23（二）</div>
+                <p class="flight-times">19:45 → 21:40</p>
+                <p class="flight-route">ICN T1 → TPE T2 · 23kg</p>
+                <p class="flight-route" style="color:var(--primary);font-weight:700;margin-top:4px;">報到開放：2/21 19:45</p>
+              </div>
+            </div>
+            <p class="card-meta" style="margin-top:8px;">💡 查訂位／選位請走長榮官網「行程管理」，用 Trip.com 的 695 開頭 13 碼電子機票號最準。</p>
+          </div>
+
+          <div class="card">
+            <div class="section-kicker k-primary">❄️ 私訊 Ever8 確認「2 月冷氣」韓英範本</div>
+            <p class="card-meta">在 Trip.com 訂單內複製貼上傳給飯店，確認 2 月能吹冷風＆關地暖最安心：</p>
+            <div class="msg-preview">${escapeHtml(EVER8_AC_MESSAGE)}</div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-copy-addr="${escapeHtml(EVER8_AC_MESSAGE)}" data-copy-label="Ever8 冷氣確認訊息">一鍵複製給飯店</button>
+            </div>
+          </div>
+
+          <div class="card card-accent">
+            <div class="section-kicker">🦀 鷺梁津水產市場吃帝王蟹防坑 4 口訣</div>
+            <ul class="tip-list">
+              <li><strong>貨比三家再買</strong>：報價單位是 1kg，2 人挑約 1.8–2.2kg 帝王蟹剛剛好。</li>
+              <li><strong>盯緊秤重扣籃子</strong>：要求空籃先歸零，把水瀝乾再秤；買完直接看老闆裝袋防偷換。</li>
+              <li><strong>2F 代客料理費用</strong>：人頭座位費（約 ₩4,000–5,000/人）＋清蒸費＋蟹膏炒飯另計，入座前先看菜單。</li>
+              <li><strong>必點收尾</strong>：清蒸帝王蟹 ＋ <strong>蟹膏炒飯（게딱지 볶음밥）</strong> ＋ 辣魚湯（매운탕）。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="section-kicker k-primary">💰 兩人總預算速覽（上限 NT$80,000）</div>
+            <div class="budget-row"><span>長榮早去晚回 ＋ Ever8 五晚（已鎖定）</span><span class="budget-val">NT$43,875</span></div>
+            <div class="budget-row"><span>滑雪 ＋ 帝王蟹 ＋ 6 天吃喝交通預估</span><span class="budget-val">約 NT$29,400</span></div>
+            <div class="budget-row" style="color:var(--green);"><span>預估剩餘購物／小酌彈性空間</span><span class="budget-val">約 NT$6,725</span></div>
+          </div>
+        `;
+      }
+
+      function renderPrep() {
+        const total = state.prep.length;
+        const doneCount = state.prep.filter(i => i.done).length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+        const cats = ["證件與預訂", "App 與支付", "穿搭與備品", "自訂項目"];
+
+        const groupsHtml = cats.map(cat => {
+          const items = state.prep.filter(i => i.cat === cat);
+          if (!items.length) return "";
+          return `
+            <div class="card">
+              <div class="section-kicker">${escapeHtml(cat)}（${items.filter(x => x.done).length}/${items.length}）</div>
+              ${items.map(item => `
+                <div class="check-item ${item.done ? "done" : ""}" data-toggle-prep="${escapeHtml(item.id)}">
+                  <span class="check-box">${item.done ? "✓" : ""}</span>
+                  <div class="check-text">${escapeHtml(item.text)}</div>
+                  ${item.custom ? `<button type="button" class="del-btn" data-del-prep="${escapeHtml(item.id)}" aria-label="刪除">×</button>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="card">
+            <div class="progress-head">
+              <div>
+                <div class="section-kicker">出發前檢查進度</div>
+                <strong style="font-size:16px;">已完成 ${doneCount} / ${total} 項（${pct}%）</strong>
+              </div>
+              <button type="button" class="btn-danger-ghost" data-reset-list="prep">重置勾選</button>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+          ${groupsHtml}
+          <div class="card">
+            <div class="section-kicker">新增自訂準備項目</div>
+            <form id="prepAddForm" class="add-form">
+              <div class="add-row">
+                <input id="prepInput" class="add-input" type="text" placeholder="例如：列印滑雪團憑證、備用隱形眼鏡…" autocomplete="off">
+                <button type="submit" class="btn btn-primary" style="flex:0 0 auto;min-width:auto;padding:0 16px;">新增</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderShopping() {
+        const total = state.shopping.length;
+        const doneCount = state.shopping.filter(i => i.done).length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+        const filters = ["全部", "韓國藥局", "Olive Young", "大創 Daiso", "樂天超市"];
+
+        const filtered = state.shopFilter === "全部"
+          ? state.shopping
+          : state.shopping.filter(i => i.cat === state.shopFilter);
+
+        return `
+          <div class="card">
+            <div class="progress-head">
+              <div>
+                <div class="section-kicker">2026 社群必買採買進度</div>
+                <strong style="font-size:16px;">已入手 ${doneCount} / ${total} 項（${pct}%）</strong>
+              </div>
+              <button type="button" class="btn-danger-ghost" data-reset-list="shopping">重置勾選</button>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+
+          <div class="pill-row">
+            ${filters.map(f => `<button type="button" class="filter-pill ${state.shopFilter === f ? "active" : ""}" data-shop-filter="${escapeHtml(f)}">${escapeHtml(f)}</button>`).join("")}
+          </div>
+
+          <div class="card">
+            ${filtered.map(item => `
+              <div class="check-item ${item.done ? "done" : ""}" data-toggle-shop="${escapeHtml(item.id)}">
+                <span class="check-box">${item.done ? "✓" : ""}</span>
+                <div class="check-text">
+                  ${escapeHtml(item.text)}
+                  <span class="check-sub">${escapeHtml(item.cat)}${item.note ? " · " + escapeHtml(item.note) : ""}</span>
+                </div>
+                ${item.custom ? `<button type="button" class="del-btn" data-del-shop="${escapeHtml(item.id)}" aria-label="刪除">×</button>` : ""}
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card">
+            <div class="section-kicker">新增必買清單</div>
+            <form id="shopAddForm" class="add-form">
+              <select id="shopCatSelect" class="add-select">
+                <option value="韓國藥局">韓國藥局</option>
+                <option value="Olive Young">Olive Young</option>
+                <option value="大創 Daiso">大創 Daiso</option>
+                <option value="樂天超市">樂天超市</option>
+              </select>
+              <div class="add-row">
+                <input id="shopInput" class="add-input" type="text" placeholder="輸入想買的商品名稱…" autocomplete="off">
+                <button type="submit" class="btn btn-primary" style="flex:0 0 auto;min-width:auto;padding:0 16px;">新增</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      function getMapResultsHtml() {
+        const q = (state.mapQuery || "").trim().toLowerCase();
+        const matched = PLACES.filter(p => {
+          const areaOk = state.mapArea === "全部" || p.area === state.mapArea;
+          const queryOk = !q || p.zh.toLowerCase().includes(q) || p.kr.toLowerCase().includes(q) || p.addr.toLowerCase().includes(q);
+          return areaOk && queryOk;
+        });
+
+        return `
+          <div class="section-kicker k-primary">符合結果（${matched.length} 處）</div>
+          <div class="place-list">
+            ${matched.length ? matched.map(p => renderPlaceCard(p, true)).join("") : '<p class="card-meta" style="padding:12px 0;">找不到符合的地點，請嘗試其他關鍵字。</p>'}
+          </div>
+        `;
+      }
+
+      function renderMap() {
+        const areas = ["全部", "新村弘大", "聖水乙支路", "漢南明洞", "汝矣島首爾延南"];
+        return `
+          <div style="margin-bottom:10px;">
+            <input id="mapSearchInput" class="search-box" type="search" value="${escapeHtml(state.mapQuery)}" placeholder="搜尋中文店名、韓文店名或地址（共 ${PLACES.length} 處）">
+          </div>
+          <div class="pill-row">
+            ${areas.map(a => `<button type="button" class="filter-pill ${state.mapArea === a ? "active" : ""}" data-map-area="${escapeHtml(a)}">${escapeHtml(a)}</button>`).join("")}
+          </div>
+          <div id="mapResultsCard" class="card">
+            ${getMapResultsHtml()}
+          </div>
+        `;
+      }
+
+      function updateMapResultsOnly() {
+        const card = document.getElementById("mapResultsCard");
+        if (card) card.innerHTML = getMapResultsHtml();
+      }
+
+      function wireToolsEvents() {
+        const rateInp = document.getElementById("rateInput");
+        const krwInp = document.getElementById("krwInput");
+        const twdInp = document.getElementById("twdInput");
+        if (!rateInp || !krwInp || !twdInp) return;
+
+        rateInp.addEventListener("input", () => {
+          const r = parseFloat(rateInp.value);
+          if (r > 0) {
+            state.rate = r;
+            saveState();
+            const k = parseFloat(krwInp.value);
+            if (!isNaN(k)) twdInp.value = Math.round(k / r);
+          }
+        });
+
+        krwInp.addEventListener("input", () => {
+          state.krwVal = krwInp.value;
+          saveState();
+          const k = parseFloat(krwInp.value);
+          const r = parseFloat(state.rate) || 40.4;
+          twdInp.value = !isNaN(k) && krwInp.value !== "" ? Math.round(k / r) : "";
+        });
+
+        twdInp.addEventListener("input", () => {
+          const t = parseFloat(twdInp.value);
+          const r = parseFloat(state.rate) || 40.4;
+          if (!isNaN(t) && twdInp.value !== "") {
+            const k = Math.round(t * r);
+            krwInp.value = k;
+            state.krwVal = String(k);
+          } else {
+            krwInp.value = "";
+            state.krwVal = "";
+          }
+          saveState();
+        });
+      }
+
+      function render() {
+        const main = document.getElementById("mainContent");
+        if (state.tab === "itinerary") main.innerHTML = renderItinerary();
+        else if (state.tab === "tools") main.innerHTML = renderTools();
+        else if (state.tab === "prep") main.innerHTML = renderPrep();
+        else if (state.tab === "shopping") main.innerHTML = renderShopping();
+        else main.innerHTML = renderMap();
+
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.tab === state.tab);
+        });
+
+        if (state.tab === "tools") {
+          wireToolsEvents();
+        }
+
+        const prepForm = document.getElementById("prepAddForm");
+        if (prepForm) {
+          prepForm.addEventListener("submit", e => {
+            e.preventDefault();
+            const inp = document.getElementById("prepInput");
+            const val = inp.value.trim();
+            if (!val) return;
+            state.prep.push({ id: "pc_" + Date.now(), cat: "自訂項目", text: val, done: false, custom: true });
+            saveState();
+            render();
+            showToast("已新增行前項目");
+          });
+        }
+
+        const shopForm = document.getElementById("shopAddForm");
+        if (shopForm) {
+          shopForm.addEventListener("submit", e => {
+            e.preventDefault();
+            const inp = document.getElementById("shopInput");
+            const cat = document.getElementById("shopCatSelect").value;
+            const val = inp.value.trim();
+            if (!val) return;
+            state.shopping.push({ id: "sc_" + Date.now(), cat, text: val, note: "自訂項目", done: false, custom: true });
+            saveState();
+            render();
+            showToast("已新增必買項目");
+          });
+        }
+
+        // Fixed IME-safe map search: never rebuilds the <input> element
+        const searchInp = document.getElementById("mapSearchInput");
+        if (searchInp) {
+          searchInp.addEventListener("compositionstart", () => { isComposing = true; });
+          searchInp.addEventListener("compositionend", e => {
+            isComposing = false;
+            state.mapQuery = e.target.value;
+            saveState();
+            updateMapResultsOnly();
+          });
+          searchInp.addEventListener("input", e => {
+            state.mapQuery = e.target.value;
+            if (!isComposing) {
+              saveState();
+              updateMapResultsOnly();
+            }
+          });
+        }
+      }
+
+      document.getElementById("mainContent").addEventListener("click", e => {
+        const taxiBtn = e.target.closest("[data-taxi-card]");
+        if (taxiBtn) {
+          showTaxiCard(taxiBtn.dataset.taxiCard);
+          return;
+        }
+        const quickKrw = e.target.closest("[data-quick-krw]");
+        if (quickKrw) {
+          state.krwVal = quickKrw.dataset.quickKrw;
+          saveState();
+          const krwInp = document.getElementById("krwInput");
+          const twdInp = document.getElementById("twdInput");
+          const r = parseFloat(state.rate) || 40.4;
+          if (krwInp && twdInp) {
+            krwInp.value = state.krwVal;
+            twdInp.value = Math.round(Number(state.krwVal) / r);
+          }
+          return;
+        }
+        const copyBtn = e.target.closest("[data-copy-addr]");
+        if (copyBtn) {
+          copyText(copyBtn.dataset.copyAddr, copyBtn.dataset.copyLabel);
+          return;
+        }
+        const dayPill = e.target.closest("[data-day-idx]");
+        if (dayPill) {
+          state.selectedDayIdx = Number(dayPill.dataset.dayIdx);
+          saveState();
+          render();
+          return;
+        }
+        if (e.target.closest("[data-toggle-swap]")) {
+          state.swapD4D5 = !state.swapD4D5;
+          saveState();
+          render();
+          showToast(state.swapD4D5 ? "已對調 Day 4 與 Day 5 行程" : "已還原原始天數順序");
+          return;
+        }
+        const d4PlanBtn = e.target.closest("[data-d4-plan]");
+        if (d4PlanBtn) {
+          state.day4Plan = d4PlanBtn.dataset.d4Plan;
+          saveState();
+          render();
+          return;
+        }
+        const delPrep = e.target.closest("[data-del-prep]");
+        if (delPrep) {
+          state.prep = state.prep.filter(i => i.id !== delPrep.dataset.delPrep);
+          saveState();
+          render();
+          return;
+        }
+        const togglePrep = e.target.closest("[data-toggle-prep]");
+        if (togglePrep) {
+          const item = state.prep.find(i => i.id === togglePrep.dataset.togglePrep);
+          if (item) {
+            item.done = !item.done;
+            saveState();
+            render();
+          }
+          return;
+        }
+        const delShop = e.target.closest("[data-del-shop]");
+        if (delShop) {
+          state.shopping = state.shopping.filter(i => i.id !== delShop.dataset.delShop);
+          saveState();
+          render();
+          return;
+        }
+        const toggleShop = e.target.closest("[data-toggle-shop]");
+        if (toggleShop) {
+          const item = state.shopping.find(i => i.id === toggleShop.dataset.toggleShop);
+          if (item) {
+            item.done = !item.done;
+            saveState();
+            render();
+          }
+          return;
+        }
+        const shopFilter = e.target.closest("[data-shop-filter]");
+        if (shopFilter) {
+          state.shopFilter = shopFilter.dataset.shopFilter;
+          saveState();
+          render();
+          return;
+        }
+        const mapArea = e.target.closest("[data-map-area]");
+        if (mapArea) {
+          state.mapArea = mapArea.dataset.mapArea;
+          saveState();
+          render();
+          return;
+        }
+        const resetBtn = e.target.closest("[data-reset-list]");
+        if (resetBtn) {
+          const target = resetBtn.dataset.resetList;
+          const label = target === "prep" ? "行前準備清單" : "必買採買清單";
+          openModal(
+            "重置" + label + "？",
+            "這會清除所有已完成勾選狀態，但會保留你手動新增的項目。",
+            [
+              { label: "取消" },
+              {
+                label: "確定重置",
+                cls: "btn-primary",
+                onClick: () => {
+                  state[target].forEach(i => { i.done = false; });
+                  saveState();
+                  render();
+                  showToast("已重置" + label);
+                }
+              }
+            ]
+          );
+        }
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tab = btn.dataset.tab;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        state.dark = !state.dark;
+        saveState();
+        applyTheme();
+      });
+
+      document.getElementById("taxiQuickBtn").addEventListener("click", () => showTaxiCard("ever8"));
+      document.getElementById("taxiCloseBtn").addEventListener("click", () => {
+        document.getElementById("taxiOverlay").classList.remove("open");
+      });
+      document.getElementById("taxiOverlay").addEventListener("click", e => {
+        const switchBtn = e.target.closest("[data-taxi-card]");
+        if (switchBtn) showTaxiCard(switchBtn.dataset.taxiCard);
+      });
+
+      document.getElementById("pwaTipBtn").addEventListener("click", () => {
+        openModal(
+          "如何裝到手機主畫面？",
+          "1. 用 iPhone「Safari」打開這個網址（不要用 LINE 內建瀏覽器）。\n2. 點選螢幕最底部中間的「分享」圖示（方框＋向上箭頭）。\n3. 往下滑點「加入主畫面」→ 按右上角「新增」即可！\n\n✅ 本 App 已內建離線快取，打開一次後在飛機上或首爾地鐵沒網路也能正常使用！",
+          [{ label: "知道了", cls: "btn-primary" }]
+        );
+      });
+
+      document.getElementById("modalBackdrop").addEventListener("click", e => {
+        if (e.target.id === "modalBackdrop") closeModal();
+      });
+
+      applyTheme();
+      render();
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
