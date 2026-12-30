@@ -340,6 +340,26 @@
       margin: 0 0 8px;
       word-break: break-all;
     }
+    .must-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .inline-naver {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--naver);
+      padding: 3px 9px;
+      border-radius: 7px;
+      text-decoration: none;
+    }
     .area-tag {
       font-size: 11px;
       font-weight: 600;
@@ -745,7 +765,7 @@
       </button>
       <button class="tab-btn" type="button" data-tab="shopping">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        <span>必買</span>
+        <span>必買逛</span>
       </button>
       <button class="tab-btn" type="button" data-tab="map">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -829,13 +849,13 @@ Thank you!`;
 
         { id: "jayeondo", area: "聖水乙支路", day: 3, zh: "自然島鹽可頌 聖水店", kr: "자연도소금빵in 성수", addr: "서울특별시 성동구 연무장길 56-1" },
         { id: "beton", area: "聖水乙支路", day: 3, zh: "BETON 聖水旗艦店", kr: "베통 성수", addr: "서울특별시 성동구 연무장7가길 8" },
-        { id: "oyn", area: "聖水乙支路", day: 3, zh: "Olive Young N 聖水（5 層旗艦店）", kr: "올리브영N 성수", addr: "서울특별시 성동구 연무장7길 13" },
+        { id: "oyn", area: "聖水乙支路", day: 3, mustVisit: true, zh: "Olive Young N 聖水（5 層旗艦店）", kr: "올리브영N 성수", addr: "서울특별시 성동구 연무장7길 13" },
         { id: "neungdong", area: "聖水乙支路", day: 3, zh: "陵洞水芹菜 聖水直營店", kr: "능동미나리 성수지점", addr: "서울특별시 성동구 연무장길 42" },
         { id: "somunnan", area: "聖水乙支路", day: 3, zh: "傳說中的聖水馬鈴薯排骨湯（24H）", kr: "소문난성수감자탕", addr: "서울특별시 성동구 연무장길 45" },
         { id: "hetras", area: "聖水乙支路", day: 3, zh: "Hetras 聖水香氛店", kr: "헤트라스 성수", addr: "서울특별시 성동구 연무장길 68" },
         { id: "29cm", area: "聖水乙支路", day: 3, zh: "29CM Home 聖水", kr: "이구홈 성수", addr: "서울특별시 성동구 연무장길 57" },
         { id: "pov", area: "聖水乙支路", day: 3, zh: "POINT OF VIEW 文具選物", kr: "포인트오브뷰", addr: "서울특별시 성동구 연무장길 18" },
-        { id: "owm", area: "聖水乙支路", day: 3, zh: "OWM 聖水藥局概念店（1–3F）", kr: "옵티마웰니스뮤지엄 성수약국", addr: "서울특별시 성동구 성수일로4길 48" },
+        { id: "owm", area: "聖水乙支路", day: 3, mustVisit: true, zh: "OWM 聖水藥局概念店（1–3F）", kr: "옵티마웰니스뮤지엄 성수약국", addr: "서울특별시 성동구 성수일로4길 48" },
         { id: "tamburins", area: "聖水乙支路", day: 3, zh: "Tamburins 聖水旗艦店", kr: "탬버린즈 성수", addr: "서울특별시 성동구 연무장5길 8" },
         { id: "blueelephant", area: "聖水乙支路", day: 3, zh: "Blue Elephant 聖水旗艦店", kr: "블루엘리펀트 성수", addr: "서울특별시 성동구 연무장길 13" },
         { id: "matinkim", area: "聖水乙支路", day: 3, zh: "Matin Kim 聖水旗艦店（2026 新址）", kr: "마뗑킴 성수 플래그십스토어", addr: "서울특별시 성동구 연무장3길 9" },
@@ -853,10 +873,11 @@ Thank you!`;
         { id: "grove", area: "漢南明洞", day: 4, zh: "Grove 漢南", kr: "그로브 한남", addr: "서울특별시 용산구 한남동 727-21" },
         { id: "solsot", area: "漢南明洞", day: 4, zh: "Solsot 釜飯 漢南店", kr: "솔솥 한남점", addr: "서울특별시 용산구 이태원로54가길 26" },
         { id: "gamjatang24", area: "漢南明洞", day: 4, zh: "24 小時馬鈴薯排骨湯（漢南洞）", kr: "24시뼈다귀감자탕", addr: "서울특별시 용산구 대사관로 73" },
-        { id: "daiso_md", area: "漢南明洞", day: 4, zh: "明洞 12 層樓大創旗艦店", kr: "다이소 명동역점", addr: "서울특별시 중구 퇴계로 134-1" },
+        { id: "nova_md", area: "漢南明洞", day: 4, mustVisit: true, zh: "NOVA 藥局（明洞站 5 號出口）", kr: "명동 노바약국", addr: "서울특별시 중구 명동2길 53 1층 103호（每日 11:00–23:00）" },
+        { id: "daiso_md", area: "漢南明洞", day: 4, mustVisit: true, zh: "明洞 12 層樓大創旗艦店", kr: "다이소 명동역점", addr: "서울특별시 중구 퇴계로 134-1" },
         { id: "sindonggung", area: "漢南明洞", day: 4, zh: "新東宮辣烤豬脊骨 明洞直營店", kr: "신동궁감자탕 명동직영점", addr: "서울특별시 중구 명동9길 43" },
 
-        { id: "hyundai", area: "汝矣島首爾延南", day: 5, zh: "汝矣島現代百貨（The Hyundai）", kr: "더현대 서울", addr: "서울특별시 영등포구 여의대로 108" },
+        { id: "hyundai", area: "汝矣島首爾延南", day: 5, mustVisit: true, zh: "汝矣島現代百貨（The Hyundai）", kr: "더현대 서울", addr: "서울특별시 영등포구 여의대로 108" },
         { id: "noryangjin", area: "汝矣島首爾延南", day: 5, zh: "鷺梁津水產市場（吃帝王蟹）", kr: "노량진수산시장", addr: "서울특별시 동작구 노들로 674" },
         { id: "lottemart", area: "汝矣島首爾延南", day: 5, zh: "首爾站樂天超市 Zettaplex", kr: "롯데마트 제타플렉스 서울역점", addr: "서울특별시 중구 한강대로 405" },
         { id: "fuhaha", area: "汝矣島首爾延南", day: 6, zh: "FUHAHA 爆漿奶油麵包", kr: "푸하하크림빵", addr: "서울특별시 마포구 양화로19길 22-25" },
@@ -925,7 +946,7 @@ Thank you!`;
             { time: "11:00–16:00", head: "漢南洞質感品牌聚落", desc: "逛 Mardi Mercredi、EMIS、Marithe、Rockfish Weatherwear、Nonfiction、Depound、Grove，街道氛圍比週六聖水洞舒服好拍。" },
             { time: "午餐", head: "Solsot 釜飯 或 24 小時馬鈴薯排骨湯", desc: "選 Solsot 釜飯漢南店（牛排／鯛魚釜飯），或 Dcard 高評價老店 24 小時馬鈴薯排骨湯（招牌乾式排骨偏辣、骨肉分離）。" }
           ],
-          placeIds: ["mardi", "emis", "marithe", "rockfish", "nonfiction", "depound", "grove", "solsot", "gamjatang24", "daiso_md", "sindonggung"]
+          placeIds: ["mardi", "emis", "marithe", "rockfish", "nonfiction", "depound", "grove", "solsot", "gamjatang24", "nova_md", "daiso_md", "sindonggung"]
         },
         {
           key: "d5",
@@ -980,6 +1001,7 @@ Thank you!`;
       ];
 
       const DEFAULT_SHOPPING = [
+        { id: "s0_nova", cat: "必逛", text: "NOVA 藥局（明洞站 5 號出口）", note: "서울특별시 중구 명동2길 53 1층 103호 · 每日 11:00–23:00（Google 5.0★，PDRN／藥局保養品必逛）", naver: "명동 노바약국", done: false },
         { id: "s1", cat: "韓國藥局", text: "Dr.Reju-All PDRN 煥顏修護霜 & PDRN 護唇精華", note: "Threads 爆紅！麗珠蘭同款 PDRN，護唇厚敷超有感", done: false },
         { id: "s2", cat: "韓國藥局", text: "廣東製藥 Reju de Vie PDRN 再生修復霜", note: "1300ppm PDRN＋外泌體，聖水 OWM 藥局可找", done: false },
         { id: "s3", cat: "韓國藥局", text: "東亞製藥 Noscarna 祛疤膏 / Acnon 痘痘霜", note: "淡化痘印（Noscarna）與紅腫痘（Acnon）經典囤貨", done: false },
@@ -1020,11 +1042,22 @@ Thank you!`;
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return fallback;
           const parsed = JSON.parse(raw);
+          function mergeList(saved, defaults) {
+            if (!Array.isArray(saved)) return defaults;
+            const savedMap = new Map(saved.map(x => [x.id, x]));
+            const mergedDefaults = defaults.map(d => {
+              const prev = savedMap.get(d.id);
+              return prev ? { ...d, done: Boolean(prev.done) } : d;
+            });
+            const defaultIds = new Set(defaults.map(d => d.id));
+            const customItems = saved.filter(x => x.custom || !defaultIds.has(x.id));
+            return [...mergedDefaults, ...customItems];
+          }
           return {
             ...fallback,
             ...parsed,
-            prep: Array.isArray(parsed.prep) ? parsed.prep : DEFAULT_PREP,
-            shopping: Array.isArray(parsed.shopping) ? parsed.shopping : DEFAULT_SHOPPING
+            prep: mergeList(parsed.prep, DEFAULT_PREP),
+            shopping: mergeList(parsed.shopping, DEFAULT_SHOPPING)
           };
         } catch (e) {
           return fallback;
@@ -1148,12 +1181,12 @@ Thank you!`;
                 <p class="place-zh">${escapeHtml(p.zh)}</p>
                 <p class="place-kr">${escapeHtml(p.kr)}</p>
               </div>
-              ${showArea ? `<span class="area-tag">${escapeHtml(p.area)}</span>` : ""}
+              <div style="display:flex;gap:4px;flex-shrink:0;">${p.mustVisit ? `<span class="must-tag">必逛</span>` : ""}${showArea ? `<span class="area-tag">${escapeHtml(p.area)}</span>` : ""}</div>
             </div>
             <p class="place-addr">${escapeHtml(p.addr)}</p>
             <div class="btn-row">
               <button type="button" class="btn" data-copy-addr="${escapeHtml(p.kr)}" data-copy-label="${escapeHtml(p.zh)} 韓文店名">複製店名</button>
-              <button type="button" class="btn" data-copy-addr="${escapeHtml(p.addr)}" data-copy-label="${escapeHtml(p.zh)} 韓文地址">複製地址</button>
+              <button type="button" class="btn" data-copy-addr="${escapeHtml(p.addr.split("（")[0])}" data-copy-label="${escapeHtml(p.zh)} 韓文地址">複製地址</button>
               <a class="btn btn-naver" href="${naverUrl}" target="_blank" rel="noopener noreferrer">Naver Map</a>
             </div>
           </div>
@@ -1216,7 +1249,7 @@ Thank you!`;
                 <button type="button" class="seg-btn ${!isA ? "active" : ""}" data-d4-plan="B">方案 B：梨泰院小酌</button>
               </div>
               ${isA
-                ? `<p class="slot-head">明洞 12 層樓大創＋新東宮辣烤豬脊骨</p><p class="slot-desc">專心掃 12 層樓大創（VT ₩3,000 微針小包、手指粉撲、聯名小物），順便吃明洞小吃或新東宮辣烤豬脊骨。</p>`
+                ? `<p class="slot-head">NOVA 藥局（5 號出口）＋明洞 12 層樓大創＋新東宮辣烤豬脊骨</p><p class="slot-desc">明洞站 5 號出口必逛 NOVA 藥局（每日 11:00–23:00，Google 5.0★）掃藥局保養品，接著逛 12 層樓大創（VT ₩3,000 微針小包、手指粉撲）並吃明洞小吃或新東宮辣烤豬脊骨。</p>`
                 : `<p class="slot-head">梨泰院／解放村夜景小酌</p><p class="slot-desc">免拉車轉點，逛完漢南洞就近去梨泰院或解放村看夜景喝一杯，腳力最輕鬆。</p>`
               }
             </div>
@@ -1235,7 +1268,7 @@ Thank you!`;
           .map(id => PLACE_MAP[id])
           .filter(Boolean)
           .filter(p => {
-            if (cur.hasEveningChoice && state.day4Plan === "B" && (p.id === "daiso_md" || p.id === "sindonggung")) {
+            if (cur.hasEveningChoice && state.day4Plan === "B" && (p.id === "nova_md" || p.id === "daiso_md" || p.id === "sindonggung")) {
               return false;
             }
             return true;
@@ -1403,7 +1436,7 @@ Thank you!`;
         const total = state.shopping.length;
         const doneCount = state.shopping.filter(i => i.done).length;
         const pct = total ? Math.round((doneCount / total) * 100) : 0;
-        const filters = ["全部", "韓國藥局", "Olive Young", "大創 Daiso", "樂天超市"];
+        const filters = ["全部", "必逛", "韓國藥局", "Olive Young", "大創 Daiso", "樂天超市"];
 
         const filtered = state.shopFilter === "全部"
           ? state.shopping
@@ -1431,7 +1464,7 @@ Thank you!`;
                 <span class="check-box">${item.done ? "✓" : ""}</span>
                 <div class="check-text">
                   ${escapeHtml(item.text)}
-                  <span class="check-sub">${escapeHtml(item.cat)}${item.note ? " · " + escapeHtml(item.note) : ""}</span>
+                  <span class="check-sub">${escapeHtml(item.cat)}${item.note ? " · " + escapeHtml(item.note) : ""}</span>${item.naver ? `<a class="inline-naver" href="https://map.naver.com/p/search/${encodeURIComponent(item.naver)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">開 Naver Map ↗</a>` : ""}
                 </div>
                 ${item.custom ? `<button type="button" class="del-btn" data-del-shop="${escapeHtml(item.id)}" aria-label="刪除">×</button>` : ""}
               </div>
@@ -1442,6 +1475,7 @@ Thank you!`;
             <div class="section-kicker">新增必買清單</div>
             <form id="shopAddForm" class="add-form">
               <select id="shopCatSelect" class="add-select">
+                <option value="必逛">必逛</option>
                 <option value="韓國藥局">韓國藥局</option>
                 <option value="Olive Young">Olive Young</option>
                 <option value="大創 Daiso">大創 Daiso</option>
@@ -1459,7 +1493,7 @@ Thank you!`;
       function getMapResultsHtml() {
         const q = (state.mapQuery || "").trim().toLowerCase();
         const matched = PLACES.filter(p => {
-          const areaOk = state.mapArea === "全部" || p.area === state.mapArea;
+          const areaOk = state.mapArea === "全部" || (state.mapArea === "必逛" ? Boolean(p.mustVisit) : p.area === state.mapArea);
           const queryOk = !q || p.zh.toLowerCase().includes(q) || p.kr.toLowerCase().includes(q) || p.addr.toLowerCase().includes(q);
           return areaOk && queryOk;
         });
@@ -1473,7 +1507,7 @@ Thank you!`;
       }
 
       function renderMap() {
-        const areas = ["全部", "新村弘大", "聖水乙支路", "漢南明洞", "汝矣島首爾延南"];
+        const areas = ["全部", "必逛", "新村弘大", "聖水乙支路", "漢南明洞", "汝矣島首爾延南"];
         return `
           <div style="margin-bottom:10px;">
             <input id="mapSearchInput" class="search-box" type="search" value="${escapeHtml(state.mapQuery)}" placeholder="搜尋中文店名、韓文店名或地址（共 ${PLACES.length} 處）">
