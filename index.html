@@ -349,6 +349,15 @@
       color: var(--accent);
       white-space: nowrap;
     }
+    .eat-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--green-soft);
+      color: var(--green);
+      white-space: nowrap;
+    }
     .inline-naver {
       display: inline-block;
       margin-top: 5px;
@@ -844,13 +853,16 @@ Thank you!`;
         { id: "musinsa_hd", area: "新村弘大", day: 1, zh: "Musinsa Standard 弘大", kr: "무신사 스탠다드 홍대", addr: "서울특별시 마포구 양화로 144" },
         { id: "shinmikyung", area: "新村弘大", day: 1, zh: "申美京弘大辣炒雞", kr: "신미경홍대닭갈비", addr: "서울특별시 마포구 와우산로21길 31-10" },
         { id: "persimmon", area: "新村弘大", day: 1, zh: "柿樹之家司機食堂（24H 烤肉）", kr: "감나무집기사식당", addr: "서울특별시 마포구 연남로 23" },
+        { id: "nomorepizza_ewha", area: "新村弘大", day: 1, mustEat: true, zh: "No More Pizza 梨大店（鹽味牛奶餅皮披薩）", kr: "노모어피자 이대점", addr: "서울특별시 서대문구 이화여대길 51（Ever8 步行約 5 分 · 外帶宵夜首選）" },
         { id: "hongdae_e4", area: "新村弘大", day: 2, zh: "弘大入口站 4 號出口（滑雪集合點）", kr: "홍대입구역 4번출구", addr: "서울특별시 마포구 양화로 160" },
         { id: "idaejo", area: "新村弘大", day: 2, zh: "李太祖二代豬骨湯", kr: "이대조뼈다귀", addr: "서울특별시 마포구 동교로 196" },
+        { id: "boseung_sg", area: "新村弘大", day: 2, mustEat: true, zh: "保承會館 西橋店（24H 血腸豬肉湯飯）", kr: "보승회관 서교점", addr: "서울특별시 마포구 와우산로19길 15（24H 營業 · Google 4.9★ · 弘大亦有分店）" },
 
         { id: "jayeondo", area: "聖水乙支路", day: 3, zh: "自然島鹽可頌 聖水店", kr: "자연도소금빵in 성수", addr: "서울특별시 성동구 연무장길 56-1" },
         { id: "beton", area: "聖水乙支路", day: 3, zh: "BETON 聖水旗艦店", kr: "베통 성수", addr: "서울특별시 성동구 연무장7가길 8" },
         { id: "oyn", area: "聖水乙支路", day: 3, mustVisit: true, zh: "Olive Young N 聖水（5 層旗艦店）", kr: "올리브영N 성수", addr: "서울특별시 성동구 연무장7길 13" },
         { id: "neungdong", area: "聖水乙支路", day: 3, zh: "陵洞水芹菜 聖水直營店", kr: "능동미나리 성수지점", addr: "서울특별시 성동구 연무장길 42" },
+        { id: "silbiok", area: "聖水乙支路", day: 3, mustEat: true, zh: "Silbiok 聖水（牛肉海帶湯麵疙瘩鍋）", kr: "실비옥", addr: "서울특별시 성동구 아차산로 126（聖水站 3 號出口 2 分 · 週末 11:00–22:40 無午休 · Naver 4.89★）" },
         { id: "somunnan", area: "聖水乙支路", day: 3, zh: "傳說中的聖水馬鈴薯排骨湯（24H）", kr: "소문난성수감자탕", addr: "서울특별시 성동구 연무장길 45" },
         { id: "hetras", area: "聖水乙支路", day: 3, zh: "Hetras 聖水香氛店", kr: "헤트라스 성수", addr: "서울특별시 성동구 연무장길 68" },
         { id: "29cm", area: "聖水乙支路", day: 3, zh: "29CM Home 聖水", kr: "이구홈 성수", addr: "서울특별시 성동구 연무장길 57" },
@@ -899,9 +911,9 @@ Thank you!`;
             { time: "10:30–12:30", head: "仁川 T1 入境 → 6002 機場巴士直達 Ever8", desc: "領完 23kg 行李後出境找 6002 巴士往新村／梨大方向，在「梨大站（이대역）」公車專用道下車，走 4 分鐘寄放行李並於樓下 CU 買交通卡。" },
             { time: "13:00–14:30", head: "午餐：孔陵一隻雞（新村梨大店）", desc: "離 Ever8 步行僅 8 分鐘！剛下飛機喝熱騰騰雞湯＋收尾海苔雞蛋粥最暖胃。" },
             { time: "15:00–19:00", head: "Ever8 入住放戰利品 → 弘大主街＆藥局前置採買", desc: "搭 2 號線 2 站到弘大逛 AK Plaza、Musinsa Standard、換匯；順路進藥局先買 Antiphlamine S 滾輪痠痛乳液（明天滑雪完立刻用！）與解酒果凍條。" },
-            { time: "19:30 晚餐", head: "申美京弘大辣炒雞 或 柿樹之家司機食堂", desc: "弘大吃起司辣炒雞／韓式烤腸，或散步去延南洞吃 24H 柿樹之家醬烤牛肉套餐。" }
+            { time: "19:30 晚餐／宵夜", head: "申美京弘大辣炒雞 ＋ No More Pizza 梨大店外帶宵夜", desc: "弘大吃起司辣炒雞／韓式烤腸（或 24H 柿樹之家烤肉）；回飯店前步行 5 分鐘順路外帶「No More Pizza 梨大店」（鹽味牛奶餅皮披薩）回 Ever8 配飲料超爽！" }
           ],
-          placeIds: ["ever8", "gongneung", "akplaza", "musinsa_hd", "shinmikyung", "persimmon"]
+          placeIds: ["ever8", "gongneung", "akplaza", "musinsa_hd", "shinmikyung", "persimmon", "nomorepizza_ewha"]
         },
         {
           key: "d2",
@@ -913,10 +925,10 @@ Thank you!`;
           tip: "週五避開週末人潮！出門前確認滑雪團是否含護目鏡與防水手套。回飯店洗完澡馬上擦滾輪痠痛乳液，房內洗衣機可直接洗發熱衣與厚襪。",
           slots: [
             { time: "07:30–17:30", head: "伊利希安江村（Elysian）或 洪川大明（Vivaldi Park）", desc: "參加含裝備與中文基礎教學的一日團，週五滑起來最爽、搭纜車與租雪具排隊時間最短。" },
-            { time: "18:00 晚餐", head: "李太祖二代豬骨湯 或 弘大韓式烤肉", desc: "17:30–18:00 回到弘大，大口吃濃郁燉排骨湯或炭火五花肉補滿體力。" },
-            { time: "夜晚彈性", head: "延南洞調酒吧／弘大餐酒館（酒吧待定）", desc: "如果腳力還行，可直接走進延南洞隱藏調酒吧小酌一杯；累了就搭 2 站回 Ever8 泡腳休息。" }
+            { time: "18:00 晚餐", head: "保承會館 西橋店（24H 血腸豬肉湯飯）或 李太祖豬骨湯", desc: "17:30–18:00 滑雪回到弘大，天冷首推 Google 4.9★ 的「保承會館 西橋店」（血腸湯飯／豬肉湯飯／松阪豬定食，24H 營業不怕晚），或吃李太祖二代豬骨湯補滿體力。" },
+            { time: "夜晚彈性", head: "延南洞調酒吧／弘大餐酒館（酒吧待定）", desc: "如果腳力還行，可直接走進延南洞隱藏調酒吧小酌一杯；累了就搭 2 站回 Ever8 泡腳休息（喝完酒回程也可吃 24H 保承會館醒酒！）。" }
           ],
-          placeIds: ["hongdae_e4", "idaejo"]
+          placeIds: ["hongdae_e4", "boseung_sg", "idaejo"]
         },
         {
           key: "d3",
@@ -925,13 +937,13 @@ Thank you!`;
           weekday: "六",
           title: "🛍️ 聖水洞潮流全制霸 → 乙支路夜生活",
           transit: "梨大站搭 2 號線「免轉車直達」聖水站（約 34 分）；回程順停乙支路三街",
-          tip: "週六聖水人潮最多，務必 09:00 早鳥出發：先買鹽可頌 → 10:00 第一波進 Olive Young N → 11:00 前吃陵洞水芹菜免排隊。",
+          tip: "週六聖水人潮最多，務必 09:00 早鳥出發：先買鹽可頌 → 10:00 第一波進 Olive Young N → 11:00 前吃 Silbiok 或陵洞水芹菜免排隊。",
           slots: [
-            { time: "09:00–11:30", head: "早鳥三連擊：鹽可頌 → Olive Young N → 早午餐", desc: "09:00 買自然島鹽可頌或 BETON → 10:00 開門立刻逛 5 層樓 Olive Young N → 11:00 前吃陵洞水芹菜（水芹牛骨湯／生拌牛肉飯）或 24H 聖水馬鈴薯排骨湯。" },
+            { time: "09:00–11:30", head: "早鳥三連擊：鹽可頌 → Olive Young N → 聖水人氣午餐", desc: "09:00 買自然島鹽可頌或 BETON → 10:00 開門立刻逛 5 層樓 Olive Young N → 午餐大推聖水站 3 號出口 2 分鐘的「Silbiok（실비옥）」（Naver 4.89★ 牛肉海帶湯麵疙瘩鍋，週末無午休！），或陵洞水芹菜／24H 聖水馬鈴薯排骨湯。" },
             { time: "12:30–18:00", head: "聖水站 → 延武場路 → 首爾林順路逛完", desc: "必逛香氛選物 Hetras、29CM Home、POINT OF VIEW、OWM 聖水藥局概念店（1–3F），以及 Tamburins、Blue Elephant、Matin Kim（連武場3街新址）、Stand Oil、Musinsa Empty、Dior 聖水。" },
             { time: "18:30 晚餐／夜", head: "乙支路三街烤肉 → 烤明太魚乾巷／Hipjiro 酒吧", desc: "2 號線回程停乙支路三街吃烤肉，想小酌可逛烤明太魚乾巷（生啤約 ₩3,000）或無招牌復古酒吧（留意部分酒吧基本小菜收座位費 ₩3,000–6,000）。" }
           ],
-          placeIds: ["jayeondo", "beton", "oyn", "neungdong", "somunnan", "owm", "hetras", "29cm", "pov", "tamburins", "blueelephant", "matinkim", "standoil", "empty", "dior", "nogari"]
+          placeIds: ["jayeondo", "beton", "oyn", "silbiok", "neungdong", "somunnan", "owm", "hetras", "29cm", "pov", "tamburins", "blueelephant", "matinkim", "standoil", "empty", "dior", "nogari"]
         },
         {
           key: "d4",
@@ -1002,6 +1014,9 @@ Thank you!`;
 
       const DEFAULT_SHOPPING = [
         { id: "s0_nova", cat: "必逛", text: "NOVA 藥局（明洞站 5 號出口）", note: "서울특별시 중구 명동2길 53 1층 103호 · 每日 11:00–23:00（Google 5.0★，PDRN／藥局保養品必逛）", naver: "명동 노바약국", done: false },
+        { id: "s0_boseung", cat: "必吃", text: "保承會館 西橋店（보승회관 서교점）", note: "24H 營業 · Google 4.9★ · 招牌血腸湯飯／豬肉湯飯／松阪豬定食（滑雪後或宵夜醒酒首選）", naver: "보승회관 서교점", done: false },
+        { id: "s0_silbiok", cat: "必吃", text: "Silbiok 聖水（실비옥）", note: "聖水站 3 號出口 2 分 · Naver 4.89★ · 牛肉海帶湯麵疙瘩鍋（週末 11:00–22:40 無午休）", naver: "실비옥", done: false },
+        { id: "s0_nomore", cat: "必吃", text: "No More Pizza 梨大店（노모어피자 이대점）", note: "Ever8 步行約 5 分 · 招牌專利鹽味牛奶餅皮披薩（外帶回飯店宵夜最順路）", naver: "노모어피자 이대점", done: false },
         { id: "s1", cat: "韓國藥局", text: "Dr.Reju-All PDRN 煥顏修護霜 & PDRN 護唇精華", note: "Threads 爆紅！麗珠蘭同款 PDRN，護唇厚敷超有感", done: false },
         { id: "s2", cat: "韓國藥局", text: "廣東製藥 Reju de Vie PDRN 再生修復霜", note: "1300ppm PDRN＋外泌體，聖水 OWM 藥局可找", done: false },
         { id: "s3", cat: "韓國藥局", text: "東亞製藥 Noscarna 祛疤膏 / Acnon 痘痘霜", note: "淡化痘印（Noscarna）與紅腫痘（Acnon）經典囤貨", done: false },
@@ -1181,7 +1196,7 @@ Thank you!`;
                 <p class="place-zh">${escapeHtml(p.zh)}</p>
                 <p class="place-kr">${escapeHtml(p.kr)}</p>
               </div>
-              <div style="display:flex;gap:4px;flex-shrink:0;">${p.mustVisit ? `<span class="must-tag">必逛</span>` : ""}${showArea ? `<span class="area-tag">${escapeHtml(p.area)}</span>` : ""}</div>
+              <div style="display:flex;gap:4px;flex-shrink:0;">${p.mustVisit ? `<span class="must-tag">必逛</span>` : ""}${p.mustEat ? `<span class="eat-tag">必吃</span>` : ""}${showArea ? `<span class="area-tag">${escapeHtml(p.area)}</span>` : ""}</div>
             </div>
             <p class="place-addr">${escapeHtml(p.addr)}</p>
             <div class="btn-row">
@@ -1436,7 +1451,7 @@ Thank you!`;
         const total = state.shopping.length;
         const doneCount = state.shopping.filter(i => i.done).length;
         const pct = total ? Math.round((doneCount / total) * 100) : 0;
-        const filters = ["全部", "必逛", "韓國藥局", "Olive Young", "大創 Daiso", "樂天超市"];
+        const filters = ["全部", "必逛", "必吃", "韓國藥局", "Olive Young", "大創 Daiso", "樂天超市"];
 
         const filtered = state.shopFilter === "全部"
           ? state.shopping
@@ -1446,8 +1461,8 @@ Thank you!`;
           <div class="card">
             <div class="progress-head">
               <div>
-                <div class="section-kicker">2026 社群必買採買進度</div>
-                <strong style="font-size:16px;">已入手 ${doneCount} / ${total} 項（${pct}%）</strong>
+                <div class="section-kicker">必逛・必吃・必買打卡進度</div>
+                <strong style="font-size:16px;">已完成 ${doneCount} / ${total} 項（${pct}%）</strong>
               </div>
               <button type="button" class="btn-danger-ghost" data-reset-list="shopping">重置勾選</button>
             </div>
@@ -1472,17 +1487,18 @@ Thank you!`;
           </div>
 
           <div class="card">
-            <div class="section-kicker">新增必買清單</div>
+            <div class="section-kicker">新增清單項目</div>
             <form id="shopAddForm" class="add-form">
               <select id="shopCatSelect" class="add-select">
                 <option value="必逛">必逛</option>
+                <option value="必吃">必吃</option>
                 <option value="韓國藥局">韓國藥局</option>
                 <option value="Olive Young">Olive Young</option>
                 <option value="大創 Daiso">大創 Daiso</option>
                 <option value="樂天超市">樂天超市</option>
               </select>
               <div class="add-row">
-                <input id="shopInput" class="add-input" type="text" placeholder="輸入想買的商品名稱…" autocomplete="off">
+                <input id="shopInput" class="add-input" type="text" placeholder="輸入想逛、想吃或想買的項目…" autocomplete="off">
                 <button type="submit" class="btn btn-primary" style="flex:0 0 auto;min-width:auto;padding:0 16px;">新增</button>
               </div>
             </form>
@@ -1493,7 +1509,10 @@ Thank you!`;
       function getMapResultsHtml() {
         const q = (state.mapQuery || "").trim().toLowerCase();
         const matched = PLACES.filter(p => {
-          const areaOk = state.mapArea === "全部" || (state.mapArea === "必逛" ? Boolean(p.mustVisit) : p.area === state.mapArea);
+          const areaOk = state.mapArea === "全部"
+            || (state.mapArea === "必逛" ? Boolean(p.mustVisit)
+            : state.mapArea === "必吃" ? Boolean(p.mustEat)
+            : p.area === state.mapArea);
           const queryOk = !q || p.zh.toLowerCase().includes(q) || p.kr.toLowerCase().includes(q) || p.addr.toLowerCase().includes(q);
           return areaOk && queryOk;
         });
@@ -1507,7 +1526,7 @@ Thank you!`;
       }
 
       function renderMap() {
-        const areas = ["全部", "必逛", "新村弘大", "聖水乙支路", "漢南明洞", "汝矣島首爾延南"];
+        const areas = ["全部", "必逛", "必吃", "新村弘大", "聖水乙支路", "漢南明洞", "汝矣島首爾延南"];
         return `
           <div style="margin-bottom:10px;">
             <input id="mapSearchInput" class="search-box" type="search" value="${escapeHtml(state.mapQuery)}" placeholder="搜尋中文店名、韓文店名或地址（共 ${PLACES.length} 處）">
