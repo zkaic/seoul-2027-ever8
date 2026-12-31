@@ -1012,19 +1012,19 @@ Thank you!`;
           dayNum: 4,
           date: "2/21",
           weekday: "日",
-          title: "✨ 漢南洞設計師品牌 ＋ 傍晚二選一",
-          transit: "梨大站 2 號線（合井或新堂轉 6 號線）至漢江鎮站（約 30 分）",
-          tip: "漢南洞坡度較多，穿最舒適的鞋！⚠️ 提醒：今晚 19:45 開放 2/23 長榮回程網路報到（起飛前 48 小時），記得順手先選位！",
-          hasEveningChoice: true,
+          title: "✨ 漢南洞設計師品牌 → 明洞 NOVA 藥局＆12 層大創",
+          transit: "梨大站 2→6 號線（30 分）漢江鎮站 → 6→4 號線（18 分）明洞站 5 號出口 NOVA 藥局 → 2 號線回 Ever8",
+          tip: "漢南洞坡度較多穿好走的鞋；NOVA 藥局每日 11:00–23:00 營業，剛好先買齊隔天 LOVAÉ 醫美術後修護霜！⚠️ 今晚 19:45 開放 2/23 長榮回程網路報到，記得先選位！",
+          isSwapDay: true,
           transitLegs: [
             { route: "梨大站 → 漢江鎮站（漢南洞）", mode: "2 號線（合井轉 6 號線）", time: "約 30 分", fare: "₩1,550", krw: 1550 },
-            { route: "漢江鎮站 → 明洞站（方案 A）", mode: "6 號線（三角地轉 4 號線）", time: "約 18 分", fare: "₩1,550", krw: 1550, plan: "A" },
-            { route: "明洞站 → 梨大站（方案 A 回程）", mode: "4 號線轉 2 號線（或乙支路入口直搭）", time: "約 18–20 分", fare: "₩1,550", krw: 1550, plan: "A" },
-            { route: "梨泰院站 → 梨大站（方案 B 回程）", mode: "6 號線（合井轉 2 號線）", time: "約 26 分", fare: "₩1,550", krw: 1550, plan: "B" }
+            { route: "漢江鎮站 → 明洞站 5 號出口（NOVA 藥局）", mode: "6 號線（三角地轉 4 號線）", time: "約 18 分", fare: "₩1,550", krw: 1550 },
+            { route: "明洞站 → 梨大站（回飯店）", mode: "4→2 號線（或走 7 分從乙支路入口直搭 2 號線）", time: "約 18–20 分", fare: "₩1,550", krw: 1550 }
           ],
           slots: [
-            { time: "11:00–16:00", head: "漢南洞質感品牌聚落", desc: "搭 2 號線於合井轉 6 號線至漢江鎮站（約 30 分、₩1,550）。逛 Mardi Mercredi、EMIS、Marithe、Rockfish Weatherwear、Nonfiction、Depound、Grove，街道氛圍比週六聖水洞舒服好拍。" },
-            { time: "午餐", head: "Solsot 釜飯 或 24 小時馬鈴薯排骨湯", desc: "選 Solsot 釜飯漢南店（牛排／鯛魚釜飯），或 Dcard 高評價老店 24 小時馬鈴薯排骨湯（招牌乾式排骨偏辣、骨肉分離）。" }
+            { time: "11:00–16:00", head: "漢南洞質感品牌聚落 ＋ 午餐", desc: "搭 2 號線於合井轉 6 號線至漢江鎮站（約 30 分、₩1,550）。逛 Mardi Mercredi、EMIS、Marithe、Rockfish Weatherwear、Nonfiction、Depound、Grove；午餐吃 Solsot 釜飯漢南店或 24 小時馬鈴薯排骨湯。" },
+            { time: "16:30–18:30", head: "明洞站 5 號出口 NOVA 藥局 ＋ 明洞 12 層樓大創", desc: "從漢江鎮搭 6→4 號線直達明洞站（約 18 分、₩1,550），出 5 號出口必逛 NOVA 藥局（Google 5.0★、11:00–23:00）掃 PDRN 修護霜／熊貓再生霜，接著步行 3 分鐘逛明洞 12 層樓大創（VT ₩3,000 微針小包、手指粉撲）。" },
+            { time: "18:30 晚餐／回程", head: "新東宮辣烤豬脊骨 或 明洞小吃（19:45 長榮網路報到）", desc: "晚餐吃人氣「新東宮辣烤豬脊骨」或逛明洞路邊攤；回程可步行 7 分鐘到乙支路入口站搭 2 號線直達梨大（約 18 分、₩1,550）。" }
           ],
           placeIds: ["mardi", "emis", "marithe", "rockfish", "nonfiction", "depound", "grove", "solsot", "gamjatang24", "nova_md", "daiso_md", "sindonggung"]
         },
@@ -1286,13 +1286,13 @@ Thank you!`;
             weekday: "一",
             title: "✨ 漢南洞設計師品牌 → 弘大 LOVAÉ 醫美",
             transit: "漢南洞（漢江鎮站 6 號線 → 合井轉 2 號線，約 25 分）直達弘大入口站 2 號出口 LOVAÉ",
-            tip: "LOVAÉ 週日公休，對調後已自動保留在 2/22（週一）晚上 17:00–19:30！漢南洞逛到 16:00 左右出發剛剛好。",
+            tip: "LOVAÉ 週日公休，對調後已自動保留在 2/22（週一）晚上 17:00–19:30！明洞 NOVA 藥局每日開到 23:00，建議改於對調後的 Day 4（週日）逛完樂天超市順路去。",
             transitLegs: [
               { route: "梨大站 → 漢江鎮站（漢南洞）", mode: "2 號線（合井轉 6 號線）", time: "約 30 分", fare: "₩1,550", krw: 1550 },
               { route: "漢江鎮站 → 弘大入口站（LOVAÉ）", mode: "6 號線（合井轉 2 號線）", time: "約 25 分", fare: "₩1,550", krw: 1550 },
               { route: "弘大入口站 → 梨大站（回飯店）", mode: "地鐵 2 號線（2 站回 Ever8）", time: "約 5 分", fare: "₩1,550", krw: 1550 }
             ],
-            slots: lovaeSlot ? [...d4.slots, lovaeSlot] : d4.slots,
+            slots: lovaeSlot ? [d4.slots[0], lovaeSlot] : [d4.slots[0]],
             placeIds: [...d4.placeIds, "lovae_hd"]
           };
         }
@@ -1361,7 +1361,7 @@ Thank you!`;
         }
 
         let extraControlHtml = "";
-        if (cur.isHyundaiDay || cur.hasEveningChoice) {
+        if (cur.isHyundaiDay || cur.isSwapDay || cur.hasEveningChoice) {
           extraControlHtml = `
             <div class="card card-accent" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
               <div>

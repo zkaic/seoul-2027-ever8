@@ -1,4 +1,4 @@
-const CACHE_NAME = "seoul-ever8-2027-v6";
+const CACHE_NAME = "seoul-ever8-2027-v7";
 const ASSETS = [
   "./",
   "./index.html",
