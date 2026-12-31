@@ -891,6 +891,7 @@ Thank you!`;
 
         { id: "hyundai", area: "汝矣島首爾延南", day: 5, mustVisit: true, zh: "汝矣島現代百貨（The Hyundai）", kr: "더현대 서울", addr: "서울특별시 영등포구 여의대로 108" },
         { id: "noryangjin", area: "汝矣島首爾延南", day: 5, zh: "鷺梁津水產市場（吃帝王蟹）", kr: "노량진수산시장", addr: "서울특별시 동작구 노들로 674" },
+        { id: "lovae_hd", area: "新村弘大", day: 5, mustVisit: true, zh: "LOVAÉ 弘大醫美診所（飛回前一天）", kr: "로바에의원", addr: "서울특별시 마포구 양화로 165 상진빌딩 7층（弘大入口站 2 號出口 1 分 · 1F 星巴克 · 週一 10:00–20:00 · Google 4.9★）" },
         { id: "lottemart", area: "汝矣島首爾延南", day: 5, zh: "首爾站樂天超市 Zettaplex", kr: "롯데마트 제타플렉스 서울역점", addr: "서울특별시 중구 한강대로 405" },
         { id: "fuhaha", area: "汝矣島首爾延南", day: 6, zh: "FUHAHA 爆漿奶油麵包", kr: "푸하하크림빵", addr: "서울특별시 마포구 양화로19길 22-25" },
         { id: "salmon", area: "汝矣島首爾延南", day: 6, zh: "연어롭다（鮭魚芝士球／醬蝦飯）", kr: "연어롭다", addr: "서울특별시 마포구 동교로38길 42" }
@@ -965,16 +966,17 @@ Thank you!`;
           dayNum: 5,
           date: "2/22",
           weekday: "一",
-          title: "🦀 現代百貨 → 鷺梁津帝王蟹 → 樂天超市",
-          transit: "現代百貨 → 9 號線 1–2 站（5 分）至鷺梁津 → 1 號線（10 分）至首爾站 → 計程車回 Ever8",
-          tip: "出發前 1 個月透過官網或 더현대Hi App 確認現代百貨 2 月單日公休（多在週一），若撞期直接按上方「對調 D4↔D5」。",
+          title: "🦀 現代百貨 → 帝王蟹 → ✨ 弘大 LOVAÉ 醫美",
+          transit: "現代百貨 → 9 號線（5 分）至鷺梁津 → 弘大 2 號出口 LOVAÉ → 機場快線 1 站（7 分）至首爾站樂天超市",
+          tip: "⚠️ LOVAÉ 週一營業至 20:00（週日休），建議提前預約 17:00–17:30（諮詢＋敷麻藥＋施打約 1.5–2 小時）。打完若想直接回 Ever8 敷臉休息，樂天超市可改隔天上午補逛！若現代百貨 2/22 公休可按上方「對調 D4↔D5」（LOVAÉ 會自動保留在 2/22 週一晚上）。",
           isHyundaiDay: true,
           slots: [
-            { time: "10:30–14:30", head: "汝矣島現代百貨（The Hyundai Seoul）", desc: "週一免擠恐怖人潮！直攻 B2 潮牌＆快閃層＋5F 室內空中森林 Sounds Forest＋B1 Tasty Seoul 覓食（戰利品可暫寄 1F Tourist Desk）。" },
-            { time: "15:30–18:00", head: "鷺梁津水產市場現蒸活帝王蟹", desc: "2 月寒冬帝王蟹肉最飽滿！1F 貨比三家秤重殺價 → 2F 代客料理清蒸＋蟹膏炒飯＋魚骨辣湯（詳細防坑口訣在「工具」頁）。" },
-            { time: "19:00–21:30", head: "首爾站樂天超市（Zettaplex）壓軸掃貨", desc: "滿 ₩30,000 出示護照「現場退稅」！買完大盒冬季草莓、零食與泡麵後，點右上角 🚕 秀大字卡搭計程車直回 Ever8（約 12 分、約 NT$150–200）。" }
+            { time: "10:30–13:30", head: "汝矣島現代百貨（The Hyundai Seoul）", desc: "週一免擠恐怖人潮！10:30 開門直攻 B2 潮牌＆快閃層＋5F 空中森林 Sounds Forest（戰利品可暫寄 1F Tourist Desk，13:30 準時出發吃蟹才不會趕醫美）。" },
+            { time: "14:00–16:15", head: "鷺梁津水產市場現蒸活帝王蟹（先吃飽再去醫美！）", desc: "提前下午場吃帝王蟹最聰明：免排隊、吃飽喝足不怕敷麻藥低血糖，也不會剛打完針滿臉小凸包還要吹風或吃熱辣魚湯刺激皮膚！（詳細防坑口訣在「工具」頁）" },
+            { time: "17:00–19:30", head: "✨ 弘大 LOVAÉ 皮膚科醫美（로바에의원）", desc: "飛回前一天晚上做最完美，隔天直接回台修復！從鷺梁津搭計程車約 20–25 分（或 9 號線於堂山轉 2 號線）至弘大入口站 2 號出口左轉 50m（1F 星巴克上 7F）。Google 4.9★、全中文服務、中韓同價、無強迫推銷，院內可寄放戰利品（週一至 20:00）。" },
+            { time: "20:00–22:00", head: "首爾站樂天超市（Zettaplex）壓軸掃貨（彈性）", desc: "樂天超市營業到 24:00！從弘大搭機場快線 AREX 只要 1 站（7 分）直達首爾站；滿 ₩30,000 現場退稅，買完大盒冬季草莓＆零食搭計程車回 Ever8（若打完醫美想直接休息，從弘大搭 2 站回 Ever8 只要 5 分鐘，隔天再補貨即可）。" }
           ],
-          placeIds: ["hyundai", "noryangjin", "lottemart"]
+          placeIds: ["hyundai", "noryangjin", "lovae_hd", "lottemart"]
         },
         {
           key: "d6",
@@ -983,11 +985,11 @@ Thank you!`;
           weekday: "二",
           title: "🎁 延南洞文創收尾 → 最後補貨 → 19:45 長榮返台",
           transit: "退房寄行李 Ever8 → 延南洞／新村 → 15:45 搭 6002 巴士 → 19:45 ICN T1 起飛 → 21:40 TPE T2",
-          tip: "晚回班機超充裕！建議最晚 15:45–16:00 搭上 6002 巴士避開傍晚尖峰車潮，約 17:15 到仁川 T1 退稅、掛行李（每咖 23kg）與逛免稅店剛剛好！",
+          tip: "晚回班機超充裕！前一晚剛打完醫美記得加強保濕與物理防曬（戴口罩／帽子）。建議最晚 15:45–16:00 搭上 6002 巴士，約 17:15 到仁川 T1 退稅與掛行李剛剛好！",
           slots: [
-            { time: "10:30–11:00", head: "退房寄放行李（先用 Ever8 櫃台磅秤抓重量）", desc: "退房並免費寄放行李；兩咖 27–29 吋行李箱先保留約 2–3kg 餘裕給今天最後採買。" },
+            { time: "10:30–11:00", head: "退房寄放行李（先用 Ever8 櫃台磅秤抓重量）", desc: "退房並免費寄放行李；兩咖 27–29 吋行李箱先保留約 2–3kg 餘裕給今天最後採買（若前一晚醫美完沒去樂天超市，可先衝首爾站補買！）。" },
             { time: "11:00–14:30", head: "延南洞文創選物 ＋ FUHAHA ＋ 연어롭다", desc: "從弘大 3 號出口漫步延南洞文創小店、外帶 FUHAHA 爆漿奶油麵包；12:00 吃高分餐廳 연어롭다（鮭魚芝士球／醬蝦蓋飯）。" },
-            { time: "14:30–15:15", head: "新村／弘大韓國藥局＆Olive Young 最後補齊", desc: "對照「必買」分頁把漏買的 PDRN 修護霜、護唇精華、大創小物一次掃完。" },
+            { time: "14:30–15:15", head: "新村／弘大韓國藥局＆Olive Young 最後補齊", desc: "對照「必買逛」分頁把漏買的 PDRN 修護霜、術後保濕面膜、大創小物一次掃完。" },
             { time: "15:45 出發機場", head: "回 Ever8 打包秤重 → 6002 巴士直奔仁川 T1", desc: "確認每咖託運行李 ≤ 23kg（行動電源與退稅品分好），飯店外大馬路公車專用道搭 6002 直達仁川 T1，搭乘 19:45 長榮返台！" }
           ],
           placeIds: ["fuhaha", "salmon", "ever8"]
@@ -1000,6 +1002,7 @@ Thank you!`;
         { id: "p3", cat: "證件與預訂", text: "【出發前 3 天】2/15 起線上免費填寫「韓國電子入境卡 e-Arrival Card」（e-arrivalcard.go.kr）", done: false },
         { id: "p4", cat: "證件與預訂", text: "確認台灣護照 K-ETA 免簽（適用至 2027/12/31，無須申請）", done: false },
         { id: "p5", cat: "證件與預訂", text: "預訂 2/19（五）江原道滑雪一日團（Elysian 或 Vivaldi，弘大 4 號出口集合）", done: false },
+        { id: "p5_lovae", cat: "證件與預訂", text: "【必做】提前預約 2/22（一）17:00–17:30 弘大 LOVAÉ 醫美（LINE／微信：lovaeclinic1 或 tw.lovaeclinic.com，週一營業至 20:00）", done: false },
         { id: "p6", cat: "證件與預訂", text: "出發前 1 個月確認現代百貨 2 月公休日（더현대Hi App）；2/16 07:05 長榮網路報到", done: false },
         { id: "p7", cat: "證件與預訂", text: "投保旅平險＋不便險（確認涵蓋冬季滑雪醫療保障）", done: false },
         { id: "p8", cat: "App 與支付", text: "購買韓國 eSIM 或實體網卡（6 天吃到飽）", done: false },
@@ -1014,6 +1017,7 @@ Thank you!`;
 
       const DEFAULT_SHOPPING = [
         { id: "s0_nova", cat: "必逛", text: "NOVA 藥局（明洞站 5 號出口）", note: "서울특별시 중구 명동2길 53 1층 103호 · 每日 11:00–23:00（Google 5.0★，PDRN／藥局保養品必逛）", naver: "명동 노바약국", done: false },
+        { id: "s0_lovae", cat: "必逛", text: "LOVAÉ 弘大醫美診所（로바에의원）", note: "2/22（一）17:00–17:30 預約 · 弘大入口站 2 號出口 50m（1F 星巴克上 7F · 週一營業至 20:00 · Google 4.9★）", naver: "로바에의원", done: false },
         { id: "s0_boseung", cat: "必吃", text: "保承會館 西橋店（보승회관 서교점）", note: "24H 營業 · Google 4.9★ · 招牌血腸湯飯／豬肉湯飯／松阪豬定食（滑雪後或宵夜醒酒首選）", naver: "보승회관 서교점", done: false },
         { id: "s0_silbiok", cat: "必吃", text: "Silbiok 聖水（실비옥）", note: "聖水站 3 號出口 2 分 · Naver 4.89★ · 牛肉海帶湯麵疙瘩鍋（週末 11:00–22:40 無午休）", naver: "실비옥", done: false },
         { id: "s0_nomore", cat: "必吃", text: "No More Pizza 梨大店（노모어피자 이대점）", note: "Ever8 步行約 5 分 · 招牌專利鹽味牛奶餅皮披薩（外帶回飯店宵夜最順路）", naver: "노모어피자 이대점", done: false },
@@ -1169,12 +1173,33 @@ Thank you!`;
       }
 
       function getOrderedDays() {
-        const days = BASE_DAYS.map(d => ({ ...d }));
+        const days = BASE_DAYS.map(d => ({ ...d, slots: d.slots.map(s => ({ ...s })), placeIds: [...d.placeIds] }));
         if (state.swapD4D5) {
-          const d4 = { ...days[3] };
-          const d5 = { ...days[4] };
-          days[3] = { ...d5, dayNum: 4, date: "2/21", weekday: "日" };
-          days[4] = { ...d4, dayNum: 5, date: "2/22", weekday: "一" };
+          const d4 = days[3];
+          const d5 = days[4];
+          const lovaeSlot = d5.slots.find(s => s.head.includes("LOVAÉ"));
+          days[3] = {
+            ...d5,
+            dayNum: 4,
+            date: "2/21",
+            weekday: "日",
+            title: "🦀 現代百貨 → 鷺梁津帝王蟹 → 樂天超市",
+            transit: "現代百貨 → 9 號線（5 分）至鷺梁津 → 1 號線（10 分）至首爾站 → 計程車回 Ever8",
+            tip: "已對調至週日！2/21 為本月第 3 週日，首爾站樂天超市正常營業。⚠️ 提醒：今晚 19:45 開放 2/23 長榮回程網路報到！",
+            slots: d5.slots.filter(s => !s.head.includes("LOVAÉ")),
+            placeIds: d5.placeIds.filter(id => id !== "lovae_hd")
+          };
+          days[4] = {
+            ...d4,
+            dayNum: 5,
+            date: "2/22",
+            weekday: "一",
+            title: "✨ 漢南洞設計師品牌 → 弘大 LOVAÉ 醫美",
+            transit: "漢南洞（漢江鎮站 6 號線 → 合井轉 2 號線，約 25 分）直達弘大入口站 2 號出口 LOVAÉ",
+            tip: "LOVAÉ 週日公休，對調後已自動保留在 2/22（週一）晚上 17:00–19:30！漢南洞逛到 16:00 左右出發剛剛好。",
+            slots: lovaeSlot ? [...d4.slots, lovaeSlot] : d4.slots,
+            placeIds: [...d4.placeIds, "lovae_hd"]
+          };
         }
         return days;
       }
