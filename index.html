@@ -250,6 +250,51 @@
       margin: 2px 0 0;
     }
 
+    /* Transit & Fare Box */
+    .transit-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0 10px;
+    }
+    .transit-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .transit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 0;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+    }
+    .transit-row:first-of-type { border-top: none; padding-top: 2px; }
+    .transit-left { flex: 1; min-width: 0; }
+    .transit-route { font-weight: 700; color: var(--text); line-height: 1.35; }
+    .transit-mode { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .transit-right { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .transit-fare { font-weight: 800; color: var(--accent); font-size: 13px; }
+    .transit-time { font-size: 11.5px; color: var(--muted); }
+    .transit-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 7px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
     /* Timeline items */
     .slot {
       padding: 12px 0;
@@ -909,11 +954,16 @@ Thank you!`;
           title: "長榮早班抵達 → 梨大午餐 → 弘大主街",
           transit: "07:05 TPE T2 → 10:30 ICN T1 → 6002 巴士「梨大站」下車平路走 4 分到 Ever8",
           tip: "早班機 10:30 就落地，約 12:30 可到 Ever8 先寄行李（15:00 後進房），直接多出完整下午！Ever8 不提供免費牙刷牙膏，請自備。",
+          transitLegs: [
+            { route: "仁川 T1 → 梨大站（Ever8）", mode: "6002 機場巴士（售票亭購票）", time: "約 65–75 分", fare: "₩17,000", krw: 17000 },
+            { route: "梨大站 → 弘大入口站", mode: "地鐵 2 號線（2 站直達）", time: "約 5 分", fare: "₩1,550", krw: 1550 },
+            { route: "弘大入口站 → 梨大站", mode: "地鐵 2 號線（2 站回飯店）", time: "約 5 分", fare: "₩1,550", krw: 1550 }
+          ],
           slots: [
-            { time: "10:30–12:30", head: "仁川 T1 入境 → 6002 機場巴士直達 Ever8", desc: "領完 23kg 行李後出境找 6002 巴士往新村／梨大方向，在「梨大站（이대역）」公車專用道下車，走 4 分鐘寄放行李並於樓下 CU 買交通卡。" },
+            { time: "10:30–12:30", head: "仁川 T1 入境 → 6002 機場巴士直達 Ever8", desc: "領完 23kg 行李後出境找 6002 巴士往新村／梨大方向（票價 ₩17,000、約 65–75 分），在「梨大站（이대역）」公車專用道下車，走 4 分鐘寄放行李並於樓下 CU 買交通卡。" },
             { time: "13:00–14:30", head: "午餐：孔陵一隻雞（新村梨大店）", desc: "離 Ever8 步行僅 8 分鐘！剛下飛機喝熱騰騰雞湯＋收尾海苔雞蛋粥最暖胃。" },
-            { time: "15:00–19:00", head: "Ever8 入住放戰利品 → 弘大主街＆藥局前置採買", desc: "搭 2 號線 2 站到弘大逛 AK Plaza、Musinsa Standard、換匯；順路進藥局先買 Antiphlamine S 滾輪痠痛乳液（明天滑雪完立刻用！）與解酒果凍條。" },
-            { time: "19:30 晚餐／宵夜", head: "申美京弘大辣炒雞 ＋ No More Pizza 梨大店外帶宵夜", desc: "弘大吃起司辣炒雞／韓式烤腸（或 24H 柿樹之家烤肉）；回飯店前步行 5 分鐘順路外帶「No More Pizza 梨大店」（鹽味牛奶餅皮披薩）回 Ever8 配飲料超爽！" }
+            { time: "15:00–19:00", head: "Ever8 入住放戰利品 → 弘大主街＆藥局前置採買", desc: "搭 2 號線 2 站到弘大（約 5 分、₩1,550）逛 AK Plaza、Musinsa Standard、換匯；順路進藥局先買 Antiphlamine S 滾輪痠痛乳液（明天滑雪完立刻用！）與解酒果凍條。" },
+            { time: "19:30 晚餐／宵夜", head: "申美京弘大辣炒雞 ＋ No More Pizza 梨大店外帶宵夜", desc: "弘大吃起司辣炒雞／韓式烤腸（或 24H 柿樹之家烤肉）；搭 2 號線回梨大（₩1,550），回飯店前步行 5 分鐘順路外帶「No More Pizza 梨大店」回 Ever8 配飲料超爽！" }
           ],
           placeIds: ["ever8", "gongneung", "akplaza", "musinsa_hd", "shinmikyung", "persimmon", "nomorepizza_ewha"]
         },
@@ -925,10 +975,15 @@ Thank you!`;
           title: "❄️ 伊利希安江村滑雪一日遊（已訂！90 分新手課）",
           transit: "梨大站 2 號線 2 站至「弘大入口站 5 號出口 Mammoth Coffee」07:50 集合 → 08:00 發車 → 約 19:00–19:50 返弘大",
           tip: "已確定 2/19（五）伊利希安江村 90 分鐘新手團！出發前晚 22:00 後留意信箱（含垃圾信）的巴士資訊。必帶：防水滑雪手套、厚長襪、脖圍、備用襪＋現金約 ₩30,000–50,000／人（現場租安全帽／護具／吃午餐）。回飯店洗完澡馬上擦滾輪痠痛乳液！",
+          transitLegs: [
+            { route: "梨大站 → 弘大入口站 5 號出口", mode: "地鐵 2 號線（2 站直達）", time: "約 5 分", fare: "₩1,550", krw: 1550 },
+            { route: "弘大 ⇄ 伊利希安江村滑雪場", mode: "滑雪團專車來回接駁", time: "單程約 90–120 分", fare: "₩0（含團費）", krw: 0 },
+            { route: "弘大入口站 → 梨大站", mode: "地鐵 2 號線（2 站回飯店）", time: "約 5 分", fare: "₩1,550", krw: 1550 }
+          ],
           slots: [
-            { time: "07:50 集合／08:00 發車", head: "弘大入口站 5 號出口 Mammoth Coffee 上車", desc: "建議 07:20 從 Ever8 出發搭 2 號線 2 站至弘大，出 5 號出口即見 Mammoth Coffee。寧可早到千萬別遲到（錯過車自行搭計程車到雪場約 ₩100,000！）。" },
+            { time: "07:50 集合／08:00 發車", head: "弘大入口站 5 號出口 Mammoth Coffee 上車", desc: "建議 07:20 從 Ever8 出門搭 2 號線 2 站至弘大（約 5 分、₩1,550），出 5 號出口即見 Mammoth Coffee。寧可早到千萬別遲到（錯過車自行搭計程車到雪場約 ₩100,000！）。" },
             { time: "10:30–16:30", head: "伊利希安江村（Elysian）：換裝 → 90 分新手課 → 自由滑行", desc: "10:30 租借店換雪衣／試雪靴（安全帽、護目鏡、護膝護臀可現場加租）→ 11:30 上 90 分鐘基礎課 → 13:00 雪場午餐＋下午自由練習 → 16:30 還裝備、17:00 上車返回首爾。" },
-            { time: "19:30 晚餐／夜", head: "保承會館 西橋店（24H 血腸豬肉湯飯）或 李太祖豬骨湯", desc: "約 19:00–19:50 回到弘大，天冷首推 Google 4.9★ 的「保承會館 西橋店」（血腸湯飯／豬肉湯飯／松阪豬定食，24H 營業不怕晚）或李太祖二代豬骨湯補滿體力！有體力再去延南洞小酌，累了搭 2 站回 Ever8 泡腳休息。" }
+            { time: "19:30 晚餐／夜", head: "保承會館 西橋店（24H 血腸豬肉湯飯）或 李太祖豬骨湯", desc: "約 19:00–19:50 回到弘大，天冷首推 Google 4.9★ 的「保承會館 西橋店」（血腸湯飯／豬肉湯飯／松阪豬定食，24H 營業不怕晚）或李太祖二代豬骨湯補滿體力！有體力再去延南洞小酌，累了搭 2 號線回梨大（₩1,550）泡腳休息。" }
           ],
           placeIds: ["hongdae_e5", "elysian", "boseung_sg", "idaejo"]
         },
@@ -940,10 +995,15 @@ Thank you!`;
           title: "🛍️ 聖水洞潮流全制霸 → 乙支路夜生活",
           transit: "梨大站搭 2 號線「免轉車直達」聖水站（約 34 分）；回程順停乙支路三街",
           tip: "週六聖水人潮最多，務必 09:00 早鳥出發：先買鹽可頌 → 10:00 第一波進 Olive Young N → 11:00 前吃 Silbiok 或陵洞水芹菜免排隊。",
+          transitLegs: [
+            { route: "梨大站 → 聖水站", mode: "地鐵 2 號線（11 站免轉車）", time: "約 34 分", fare: "₩1,650", krw: 1650 },
+            { route: "聖水站 → 乙支路三街站", mode: "地鐵 2 號線（7 站直達）", time: "約 16 分", fare: "₩1,550", krw: 1550 },
+            { route: "乙支路三街站 → 梨大站", mode: "地鐵 2 號線（4 站回飯店）", time: "約 10 分", fare: "₩1,550", krw: 1550 }
+          ],
           slots: [
-            { time: "09:00–11:30", head: "早鳥三連擊：鹽可頌 → Olive Young N → 聖水人氣午餐", desc: "09:00 買自然島鹽可頌或 BETON → 10:00 開門立刻逛 5 層樓 Olive Young N → 午餐大推聖水站 3 號出口 2 分鐘的「Silbiok（실비옥）」（Naver 4.89★ 牛肉海帶湯麵疙瘩鍋，週末無午休！），或陵洞水芹菜／24H 聖水馬鈴薯排骨湯。" },
+            { time: "09:00–11:30", head: "早鳥三連擊：鹽可頌 → Olive Young N → 聖水人氣午餐", desc: "梨大搭 2 號線直達聖水（約 34 分、₩1,650）。09:00 買自然島鹽可頌或 BETON → 10:00 開門立刻逛 5 層樓 Olive Young N → 午餐大推聖水站 3 號出口 2 分鐘的「Silbiok（실비옥）」（Naver 4.89★ 牛肉海帶湯麵疙瘩鍋，週末無午休！），或陵洞水芹菜／24H 聖水馬鈴薯排骨湯。" },
             { time: "12:30–18:00", head: "聖水站 → 延武場路 → 首爾林順路逛完", desc: "必逛香氛選物 Hetras、29CM Home、POINT OF VIEW、OWM 聖水藥局概念店（1–3F），以及 Tamburins、Blue Elephant、Matin Kim（連武場3街新址）、Stand Oil、Musinsa Empty、Dior 聖水。" },
-            { time: "18:30 晚餐／夜", head: "乙支路三街烤肉 → 烤明太魚乾巷／Hipjiro 酒吧", desc: "2 號線回程停乙支路三街吃烤肉，想小酌可逛烤明太魚乾巷（生啤約 ₩3,000）或無招牌復古酒吧（留意部分酒吧基本小菜收座位費 ₩3,000–6,000）。" }
+            { time: "18:30 晚餐／夜", head: "乙支路三街烤肉 → 烤明太魚乾巷／Hipjiro 酒吧", desc: "2 號線回程停乙支路三街（約 16 分、₩1,550）吃烤肉，想小酌可逛烤明太魚乾巷（生啤約 ₩3,000）或無招牌復古酒吧；回程搭 2 號線 4 站回梨大（約 10 分、₩1,550）。" }
           ],
           placeIds: ["jayeondo", "beton", "oyn", "silbiok", "neungdong", "somunnan", "owm", "hetras", "29cm", "pov", "tamburins", "blueelephant", "matinkim", "standoil", "empty", "dior", "nogari"]
         },
@@ -956,8 +1016,14 @@ Thank you!`;
           transit: "梨大站 2 號線（合井或新堂轉 6 號線）至漢江鎮站（約 30 分）",
           tip: "漢南洞坡度較多，穿最舒適的鞋！⚠️ 提醒：今晚 19:45 開放 2/23 長榮回程網路報到（起飛前 48 小時），記得順手先選位！",
           hasEveningChoice: true,
+          transitLegs: [
+            { route: "梨大站 → 漢江鎮站（漢南洞）", mode: "2 號線（合井轉 6 號線）", time: "約 30 分", fare: "₩1,550", krw: 1550 },
+            { route: "漢江鎮站 → 明洞站（方案 A）", mode: "6 號線（三角地轉 4 號線）", time: "約 18 分", fare: "₩1,550", krw: 1550, plan: "A" },
+            { route: "明洞站 → 梨大站（方案 A 回程）", mode: "4 號線轉 2 號線（或乙支路入口直搭）", time: "約 18–20 分", fare: "₩1,550", krw: 1550, plan: "A" },
+            { route: "梨泰院站 → 梨大站（方案 B 回程）", mode: "6 號線（合井轉 2 號線）", time: "約 26 分", fare: "₩1,550", krw: 1550, plan: "B" }
+          ],
           slots: [
-            { time: "11:00–16:00", head: "漢南洞質感品牌聚落", desc: "逛 Mardi Mercredi、EMIS、Marithe、Rockfish Weatherwear、Nonfiction、Depound、Grove，街道氛圍比週六聖水洞舒服好拍。" },
+            { time: "11:00–16:00", head: "漢南洞質感品牌聚落", desc: "搭 2 號線於合井轉 6 號線至漢江鎮站（約 30 分、₩1,550）。逛 Mardi Mercredi、EMIS、Marithe、Rockfish Weatherwear、Nonfiction、Depound、Grove，街道氛圍比週六聖水洞舒服好拍。" },
             { time: "午餐", head: "Solsot 釜飯 或 24 小時馬鈴薯排骨湯", desc: "選 Solsot 釜飯漢南店（牛排／鯛魚釜飯），或 Dcard 高評價老店 24 小時馬鈴薯排骨湯（招牌乾式排骨偏辣、骨肉分離）。" }
           ],
           placeIds: ["mardi", "emis", "marithe", "rockfish", "nonfiction", "depound", "grove", "solsot", "gamjatang24", "nova_md", "daiso_md", "sindonggung"]
@@ -971,11 +1037,18 @@ Thank you!`;
           transit: "現代百貨 → 9 號線（5 分）至鷺梁津 → 弘大 2 號出口 LOVAÉ → 機場快線 1 站（7 分）至首爾站樂天超市",
           tip: "⚠️ LOVAÉ 週一營業至 20:00（週日休），建議提前預約 17:00–17:30（諮詢＋敷麻藥＋施打約 1.5–2 小時）。打完若想直接回 Ever8 敷臉休息，樂天超市可改隔天上午補逛！若現代百貨 2/22 公休可按上方「對調 D4↔D5」（LOVAÉ 會自動保留在 2/22 週一晚上）。",
           isHyundaiDay: true,
+          transitLegs: [
+            { route: "梨大站 → 汝矣渡口站（現代百貨）", mode: "2 號線（忠正路轉 5 號線）", time: "約 22 分", fare: "₩1,550", krw: 1550 },
+            { route: "汝矣島站 → 鷺梁津站（帝王蟹）", mode: "地鐵 9 號線（1–2 站）", time: "約 5 分", fare: "₩1,550", krw: 1550 },
+            { route: "鷺梁津站 → 弘大入口站（LOVAÉ）", mode: "9 號線轉 2 號線（計程車約 ₩12,000/車）", time: "約 25 分", fare: "₩1,550", krw: 1550 },
+            { route: "弘大入口站 → 首爾站（樂天超市）", mode: "機場快線 AREX 普通車（1 站）", time: "約 7 分", fare: "₩1,550", krw: 1550 },
+            { route: "首爾站 → 梨大站（Ever8 回飯店）", mode: "1→2 號線（買太重推計程車 約 ₩7,500/車）", time: "地鐵 18 分 / 車 12 分", fare: "₩1,550", krw: 1550 }
+          ],
           slots: [
-            { time: "10:30–13:30", head: "汝矣島現代百貨（The Hyundai Seoul）", desc: "週一免擠恐怖人潮！10:30 開門直攻 B2 潮牌＆快閃層＋5F 空中森林 Sounds Forest（戰利品可暫寄 1F Tourist Desk，13:30 準時出發吃蟹才不會趕醫美）。" },
-            { time: "14:00–16:15", head: "鷺梁津水產市場現蒸活帝王蟹（先吃飽再去醫美！）", desc: "提前下午場吃帝王蟹最聰明：免排隊、吃飽喝足不怕敷麻藥低血糖，也不會剛打完針滿臉小凸包還要吹風或吃熱辣魚湯刺激皮膚！（詳細防坑口訣在「工具」頁）" },
-            { time: "17:00–19:30", head: "✨ 弘大 LOVAÉ 皮膚科醫美（로바에의원）", desc: "飛回前一天晚上做最完美，隔天直接回台修復！從鷺梁津搭計程車約 20–25 分（或 9 號線於堂山轉 2 號線）至弘大入口站 2 號出口左轉 50m（1F 星巴克上 7F）。Google 4.9★、全中文服務、中韓同價、無強迫推銷，院內可寄放戰利品（週一至 20:00）。" },
-            { time: "20:00–22:00", head: "首爾站樂天超市（Zettaplex）壓軸掃貨（彈性）", desc: "樂天超市營業到 24:00！從弘大搭機場快線 AREX 只要 1 站（7 分）直達首爾站；滿 ₩30,000 現場退稅，買完大盒冬季草莓＆零食搭計程車回 Ever8（若打完醫美想直接休息，從弘大搭 2 站回 Ever8 只要 5 分鐘，隔天再補貨即可）。" }
+            { time: "10:30–13:30", head: "汝矣島現代百貨（The Hyundai Seoul）", desc: "梨大搭 2 號線於忠正路轉 5 號線至汝矣渡口站（約 22 分、₩1,550）。10:30 開門直攻 B2 潮牌＆快閃層＋5F 空中森林（13:30 準時出發吃蟹才不會趕醫美）。" },
+            { time: "14:00–16:15", head: "鷺梁津水產市場現蒸活帝王蟹（先吃飽再去醫美！）", desc: "搭 9 號線僅 5 分鐘（₩1,550）就到鷺梁津！提前下午場吃最聰明：免排隊、吃飽喝足不怕敷麻藥低血糖，也不會剛打完針滿臉小凸包還要吹風或吃熱辣魚湯刺激皮膚！" },
+            { time: "17:00–19:30", head: "✨ 弘大 LOVAÉ 皮膚科醫美（로바에의원）", desc: "從鷺梁津搭 9 號線於堂山轉 2 號線（約 25 分、₩1,550；或計程車約 20 分、₩11,000–14,000／車）至弘大 2 號出口左轉 50m（1F 星巴克上 7F）。Google 4.9★、全中文服務、中韓同價，院內可寄放戰利品（週一至 20:00）。" },
+            { time: "20:00–22:00", head: "首爾站樂天超市（Zettaplex）壓軸掃貨（彈性）", desc: "樂天超市營業到 24:00！從弘大搭機場快線 AREX 只要 1 站（約 7 分、₩1,550）直達首爾站；買完大盒冬季草莓＆零食搭計程車回 Ever8（約 12 分、約 ₩7,000–8,500／車；若想直接休息則從弘大搭 2 號線 5 分鐘、₩1,550 回 Ever8，隔天再補貨）。" }
           ],
           placeIds: ["hyundai", "noryangjin", "lovae_hd", "lottemart"]
         },
@@ -986,12 +1059,17 @@ Thank you!`;
           weekday: "二",
           title: "🎁 延南洞文創收尾 → 最後補貨 → 19:45 長榮返台",
           transit: "退房寄行李 Ever8 → 延南洞／新村 → 15:45 搭 6002 巴士 → 19:45 ICN T1 起飛 → 21:40 TPE T2",
-          tip: "晚回班機超充裕！前一晚剛打完醫美記得加強保濕與物理防曬（戴口罩／帽子）。建議最晚 15:45–16:00 搭上 6002 巴士，約 17:15 到仁川 T1 退稅與掛行李剛剛好！",
+          tip: "晚回班機超充裕！前一晚剛打完醫美記得加強保濕與物理防曬（戴口罩／帽子）。建議最晚 15:45–16:00 搭上 6002 巴士（₩17,000、約 65–75 分），約 17:15 到仁川 T1 退稅與掛行李剛剛好！",
+          transitLegs: [
+            { route: "梨大站 → 弘大入口站（延南洞）", mode: "地鐵 2 號線（2 站直達）", time: "約 5 分", fare: "₩1,550", krw: 1550 },
+            { route: "弘大入口站 → 梨大站（回飯店取行李）", mode: "地鐵 2 號線（2 站回飯店）", time: "約 5 分", fare: "₩1,550", krw: 1550 },
+            { route: "梨大站 → 仁川機場 T1", mode: "6002 機場巴士（可刷 T-money／現金）", time: "約 65–75 分", fare: "₩17,000", krw: 17000 }
+          ],
           slots: [
             { time: "10:30–11:00", head: "退房寄放行李（先用 Ever8 櫃台磅秤抓重量）", desc: "退房並免費寄放行李；兩咖 27–29 吋行李箱先保留約 2–3kg 餘裕給今天最後採買（若前一晚醫美完沒去樂天超市，可先衝首爾站補買！）。" },
-            { time: "11:00–14:30", head: "延南洞文創選物 ＋ FUHAHA ＋ 연어롭다", desc: "從弘大 3 號出口漫步延南洞文創小店、外帶 FUHAHA 爆漿奶油麵包；12:00 吃高分餐廳 연어롭다（鮭魚芝士球／醬蝦蓋飯）。" },
-            { time: "14:30–15:15", head: "新村／弘大韓國藥局＆Olive Young 最後補齊", desc: "對照「必買逛」分頁把漏買的 PDRN 修護霜、術後保濕面膜、大創小物一次掃完。" },
-            { time: "15:45 出發機場", head: "回 Ever8 打包秤重 → 6002 巴士直奔仁川 T1", desc: "確認每咖託運行李 ≤ 23kg（行動電源與退稅品分好），飯店外大馬路公車專用道搭 6002 直達仁川 T1，搭乘 19:45 長榮返台！" }
+            { time: "11:00–14:30", head: "延南洞文創選物 ＋ FUHAHA ＋ 연어롭다", desc: "搭 2 號線至弘大（約 5 分、₩1,550），從 3 號出口漫步延南洞文創小店、外帶 FUHAHA 爆漿奶油麵包；12:00 吃高分餐廳 연어롭다（鮭魚芝士球／醬蝦蓋飯）。" },
+            { time: "14:30–15:15", head: "新村／弘大韓國藥局＆Olive Young 最後補齊", desc: "對照「必買逛」分頁把漏買的 PDRN 修護霜、術後保濕面膜、大創小物一次掃完，再搭 2 號線回梨大（約 5 分、₩1,550）。" },
+            { time: "15:45 出發機場", head: "回 Ever8 打包秤重 → 6002 巴士直奔仁川 T1", desc: "確認每咖託運行李 ≤ 23kg（行動電源與退稅品分好），飯店外大馬路搭 6002 直達仁川 T1（約 65–75 分、₩17,000，上車可直接刷 T-money 或付現），搭乘 19:45 長榮返台！" }
           ],
           placeIds: ["fuhaha", "salmon", "ever8"]
         }
@@ -1174,7 +1252,12 @@ Thank you!`;
       }
 
       function getOrderedDays() {
-        const days = BASE_DAYS.map(d => ({ ...d, slots: d.slots.map(s => ({ ...s })), placeIds: [...d.placeIds] }));
+        const days = BASE_DAYS.map(d => ({
+          ...d,
+          transitLegs: (d.transitLegs || []).map(l => ({ ...l })),
+          slots: d.slots.map(s => ({ ...s })),
+          placeIds: [...d.placeIds]
+        }));
         if (state.swapD4D5) {
           const d4 = days[3];
           const d5 = days[4];
@@ -1187,6 +1270,12 @@ Thank you!`;
             title: "🦀 現代百貨 → 鷺梁津帝王蟹 → 樂天超市",
             transit: "現代百貨 → 9 號線（5 分）至鷺梁津 → 1 號線（10 分）至首爾站 → 計程車回 Ever8",
             tip: "已對調至週日！2/21 為本月第 3 週日，首爾站樂天超市正常營業。⚠️ 提醒：今晚 19:45 開放 2/23 長榮回程網路報到！",
+            transitLegs: [
+              { route: "梨大站 → 汝矣渡口站（現代百貨）", mode: "2 號線（忠正路轉 5 號線）", time: "約 22 分", fare: "₩1,550", krw: 1550 },
+              { route: "汝矣島站 → 鷺梁津站（帝王蟹）", mode: "地鐵 9 號線（1–2 站）", time: "約 5 分", fare: "₩1,550", krw: 1550 },
+              { route: "鷺梁津站 → 首爾站（樂天超市）", mode: "地鐵 1 號線（4 站直達）", time: "約 10 分", fare: "₩1,550", krw: 1550 },
+              { route: "首爾站 → 梨大站（Ever8 回飯店）", mode: "1→2 號線（買太重推計程車 約 ₩7,500/車）", time: "地鐵 18 分 / 車 12 分", fare: "₩1,550", krw: 1550 }
+            ],
             slots: d5.slots.filter(s => !s.head.includes("LOVAÉ")),
             placeIds: d5.placeIds.filter(id => id !== "lovae_hd")
           };
@@ -1198,6 +1287,11 @@ Thank you!`;
             title: "✨ 漢南洞設計師品牌 → 弘大 LOVAÉ 醫美",
             transit: "漢南洞（漢江鎮站 6 號線 → 合井轉 2 號線，約 25 分）直達弘大入口站 2 號出口 LOVAÉ",
             tip: "LOVAÉ 週日公休，對調後已自動保留在 2/22（週一）晚上 17:00–19:30！漢南洞逛到 16:00 左右出發剛剛好。",
+            transitLegs: [
+              { route: "梨大站 → 漢江鎮站（漢南洞）", mode: "2 號線（合井轉 6 號線）", time: "約 30 分", fare: "₩1,550", krw: 1550 },
+              { route: "漢江鎮站 → 弘大入口站（LOVAÉ）", mode: "6 號線（合井轉 2 號線）", time: "約 25 分", fare: "₩1,550", krw: 1550 },
+              { route: "弘大入口站 → 梨大站（回飯店）", mode: "地鐵 2 號線（2 站回 Ever8）", time: "約 5 分", fare: "₩1,550", krw: 1550 }
+            ],
             slots: lovaeSlot ? [...d4.slots, lovaeSlot] : d4.slots,
             placeIds: [...d4.placeIds, "lovae_hd"]
           };
@@ -1315,6 +1409,38 @@ Thank you!`;
             return true;
           });
 
+        const activeLegs = (cur.transitLegs || []).filter(l => {
+          if (cur.hasEveningChoice && l.plan && l.plan !== state.day4Plan) return false;
+          return true;
+        });
+        const totalKrw = activeLegs.reduce((sum, l) => sum + (Number(l.krw) || 0), 0);
+        const rate = parseFloat(state.rate) || 40.4;
+        const totalTwd = Math.round(totalKrw / rate);
+        const transitBoxHtml = activeLegs.length ? `
+          <div class="transit-box">
+            <div class="transit-box-head">
+              <span>🚇 當日大眾交通時間＆車資（刷 T-money）</span>
+              <span>單人參考</span>
+            </div>
+            ${activeLegs.map(l => `
+              <div class="transit-row">
+                <div class="transit-left">
+                  <div class="transit-route">${escapeHtml(l.route)}</div>
+                  <div class="transit-mode">${escapeHtml(l.mode)}</div>
+                </div>
+                <div class="transit-right">
+                  <div class="transit-fare">${escapeHtml(l.fare)}</div>
+                  <div class="transit-time">${escapeHtml(l.time)}</div>
+                </div>
+              </div>
+            `).join("")}
+            <div class="transit-total">
+              <span>當日大眾交通合計</span>
+              <span>₩${totalKrw.toLocaleString()}／人（約 NT$${totalTwd.toLocaleString()}）</span>
+            </div>
+          </div>
+        ` : "";
+
         return `
           <div class="pill-row">${pillsHtml}</div>
           ${flightBannerHtml}
@@ -1326,6 +1452,7 @@ Thank you!`;
             <div style="background:var(--primary-soft);color:var(--primary);padding:9px 11px;border-radius:10px;font-size:12.5px;font-weight:600;margin-bottom:8px;">
               小提醒：${escapeHtml(cur.tip)}
             </div>
+            ${transitBoxHtml}
             ${slotsHtml}
             ${eveningChoiceHtml}
           </div>
