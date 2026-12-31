@@ -894,6 +894,7 @@ Thank you!`;
       const PLACES = [
         { id: "ever8", area: "新村弘大", day: 1, zh: "Ever8 服務公寓（飯店）", kr: "에버8 서비스드 레지던스", addr: "서울특별시 서대문구 신촌역로 7" },
         { id: "gongneung", area: "新村弘大", day: 1, zh: "孔陵一隻雞（新村梨大店）", kr: "공릉닭한마리 신촌점", addr: "서울특별시 서대문구 연세로2다길 54" },
+        { id: "moneybox_hd", area: "新村弘大", day: 1, mustVisit: true, zh: "Money Box 弘大換錢所（7 號出口）", kr: "머니박스 홍대지점", addr: "서울특별시 마포구 와우산로29길 72 1층 101호（每日 09:00–21:00 · 帶護照＋台幣／美金大鈔 · Google 4.8★）" },
         { id: "akplaza", area: "新村弘大", day: 1, zh: "AK Plaza 弘大", kr: "AK플라자 홍대", addr: "서울특별시 마포구 양화로 188" },
         { id: "musinsa_hd", area: "新村弘大", day: 1, zh: "Musinsa Standard 弘大", kr: "무신사 스탠다드 홍대", addr: "서울특별시 마포구 양화로 144" },
         { id: "shinmikyung", area: "新村弘大", day: 1, zh: "申美京弘大辣炒雞", kr: "신미경홍대닭갈비", addr: "서울특별시 마포구 와우산로21길 31-10" },
@@ -951,21 +952,21 @@ Thank you!`;
           dayNum: 1,
           date: "2/18",
           weekday: "四",
-          title: "長榮早班抵達 → 梨大午餐 → 弘大主街",
-          transit: "07:05 TPE T2 → 10:30 ICN T1 → 6002 巴士「梨大站」下車平路走 4 分到 Ever8",
-          tip: "早班機 10:30 就落地，約 12:30 可到 Ever8 先寄行李（15:00 後進房），直接多出完整下午！Ever8 不提供免費牙刷牙膏，請自備。",
+          title: "長榮早班抵達 → 梨大午餐 → 弘大換錢＆主街",
+          transit: "07:05 TPE T2 → 10:30 ICN T1 → 6002 巴士「梨大站」走 4 分到 Ever8 → 下午 2 號線去弘大換錢",
+          tip: "⚠️ 仁川機場匯率最差，千萬別在機場換大額！6002 巴士與孔陵一隻雞都可刷信用卡，台灣先換少量 ₩50,000（或機場只換 NT$1,000 儲 T-money）撐到下午去「弘大 Money Box」再一次換大額最划算（記得帶護照）！",
           transitLegs: [
-            { route: "仁川 T1 → 梨大站（Ever8）", mode: "6002 機場巴士（售票亭購票）", time: "約 65–75 分", fare: "₩17,000", krw: 17000 },
+            { route: "仁川 T1 → 梨大站（Ever8）", mode: "6002 機場巴士（售票亭可刷卡購票）", time: "約 65–75 分", fare: "₩17,000", krw: 17000 },
             { route: "梨大站 → 弘大入口站", mode: "地鐵 2 號線（2 站直達）", time: "約 5 分", fare: "₩1,550", krw: 1550 },
             { route: "弘大入口站 → 梨大站", mode: "地鐵 2 號線（2 站回飯店）", time: "約 5 分", fare: "₩1,550", krw: 1550 }
           ],
           slots: [
-            { time: "10:30–12:30", head: "仁川 T1 入境 → 6002 機場巴士直達 Ever8", desc: "領完 23kg 行李後出境找 6002 巴士往新村／梨大方向（票價 ₩17,000、約 65–75 分），在「梨大站（이대역）」公車專用道下車，走 4 分鐘寄放行李並於樓下 CU 買交通卡。" },
-            { time: "13:00–14:30", head: "午餐：孔陵一隻雞（新村梨大店）", desc: "離 Ever8 步行僅 8 分鐘！剛下飛機喝熱騰騰雞湯＋收尾海苔雞蛋粥最暖胃。" },
-            { time: "15:00–19:00", head: "Ever8 入住放戰利品 → 弘大主街＆藥局前置採買", desc: "搭 2 號線 2 站到弘大（約 5 分、₩1,550）逛 AK Plaza、Musinsa Standard、換匯；順路進藥局先買 Antiphlamine S 滾輪痠痛乳液（明天滑雪完立刻用！）與解酒果凍條。" },
+            { time: "10:30–12:30", head: "仁川 T1 入境 → 6002 機場巴士直達 Ever8", desc: "6002 巴士票（₩17,000、約 65–75 分）直接刷卡買！若身上完全沒韓幣，只在機場換 NT$1,000–2,000 應急儲 T-money 即可。在「梨大站」下車走 4 分鐘寄放行李並於樓下 CU 買交通卡。" },
+            { time: "13:00–14:30", head: "午餐：孔陵一隻雞（新村梨大店）", desc: "離 Ever8 步行僅 8 分鐘（可刷卡）！剛下飛機喝熱騰騰雞湯＋收尾海苔雞蛋粥最暖胃。" },
+            { time: "15:00–19:00", head: "Ever8 入住 → 💱 弘大 Money Box 換錢 → 弘大主街＆藥局採買", desc: "搭 2 號線 2 站到弘大（約 5 分、₩1,550），出 7 號出口先走 2 分鐘到「Money Box 弘大換錢所」（09:00–21:00，帶護照＋台幣／美金大鈔，匯率直逼明洞！），接著順逛旁邊 AK Plaza、Musinsa Standard，並進藥局先買明天滑雪用的 Antiphlamine S 滾輪痠痛乳液。" },
             { time: "19:30 晚餐／宵夜", head: "申美京弘大辣炒雞 ＋ No More Pizza 梨大店外帶宵夜", desc: "弘大吃起司辣炒雞／韓式烤腸（或 24H 柿樹之家烤肉）；搭 2 號線回梨大（₩1,550），回飯店前步行 5 分鐘順路外帶「No More Pizza 梨大店」回 Ever8 配飲料超爽！" }
           ],
-          placeIds: ["ever8", "gongneung", "akplaza", "musinsa_hd", "shinmikyung", "persimmon", "nomorepizza_ewha"]
+          placeIds: ["ever8", "gongneung", "moneybox_hd", "akplaza", "musinsa_hd", "shinmikyung", "persimmon", "nomorepizza_ewha"]
         },
         {
           key: "d2",
